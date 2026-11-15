@@ -17,7 +17,7 @@ SPDX-License-Identifier: LicenseRef-Permguard-Admin-Binary
 </p>
 
 <p align="center">
-  <img src="assets/diagrams/deployment.png" alt="The deployment of a Permguard server, drawn by Permguard Admin from what the server publishes: Permguard Admin reaches the Host listener over HTTP; inside the Server Host, the Control Plane mirrors policies to the Data Plane, which ships decisions and events back; the Data Plane serves Cedar, Dogwood and Rego; below, the listeners control-http-grpc, data-http-grpc, host-api and telemetry." width="820">
+  <img src="assets/diagrams/deployment.png" alt="The deployment of a Permguard server, drawn by Permguard Admin from what the server publishes: Permguard Admin obtains its tokens from the Authority Plane on 8443 and reaches the Host listener over HTTP; inside the Server Host, the Host listener, the Control Plane and the Data Plane verify those tokens, the Control Plane mirrors policies to the Data Plane, which ships decisions and events back; beside it, the membership group commerce with its members lab-a, lab-b and lab-c; below, the listeners authority, control, data, host-api and telemetry." width="820">
 </p>
 
 <p align="center"><sub>Your server, drawn live: every plane, port, listener and flow, and how policies, decisions and events move between them.</sub></p>
@@ -55,7 +55,7 @@ Permguard Admin draws your server as it really is: the Host, the Authority Plane
 Click anything to read its details, double-click a plane to open it.
 
 <p align="center">
-  <img src="assets/screens/deployment.png" alt="The Deployment tab of Observe: an all-in-one server, with Permguard Admin obtaining tokens from the Authority Plane on 8443 and reaching the Host listener over HTTP; the Host listener, the Control Plane and the Data Plane each verify those tokens, the Control Plane and the Data Plane exchange policy.mirror and decisions.ship · events.ship, and the five listeners sit below; beside it, the facts of the selected Authority Plane." width="820">
+  <img src="assets/screens/deployment.png" alt="The Deployment tab of Observe: an all-in-one server, with Permguard Admin obtaining tokens from the Authority Plane on 8443 and reaching the Host listener over HTTP; the Host listener, the Control Plane and the Data Plane each verify those tokens, the Control Plane and the Data Plane exchange policy.mirror and decisions.ship · events.ship, the five listeners sit below, and the membership group commerce frames its members lab-a and lab-b, active, and lab-c, pending; beside it, the facts of the selected Authority Plane." width="820">
 </p>
 
 ### Follow every event, live
@@ -64,9 +64,10 @@ Everything your data planes record, as it happens, in a stream you can read like
 A timeline shows the requests, responses and errors over the period you choose, from the last five minutes to the last thirty days.
 Spot a spike, drag across it to zoom in, and the list below shows just those events.
 Open any event to see when it happened, under which policies and commit, and its full payload.
+Each one names the data plane that recorded it, and a funnel beside any column filters the list by it.
 
 <p align="center">
-  <img src="assets/screens/events.png" alt="The Events page over the last 24 hours: 796 events, 398 requests and 398 responses on a stacked timeline of the day; below, the stream, newest first, and an event of the refund workflow open in the inspector with its type, occurrence and acceptance times, ledger, profile, partition and commit." width="820">
+  <img src="assets/screens/events.png" alt="The Events page over the last 24 hours: 700 Dogwood events of the refund workflow, 343 requests, 338 responses and 19 errors, on a stacked timeline of the day; below, the stream newest first, each with the data plane that recorded it, and an event open in the inspector with its occurrence and acceptance times, ledger, profile, partition, commit, producer lab-a and its history key, the action and the order id." width="820">
 </p>
 
 <details>
@@ -82,9 +83,10 @@ Open any event to see when it happened, under which policies and commit, and its
 
 Every permit and every deny your data plane records, in one list.
 Search by subject, action, resource or policy, filter by time and outcome, and open any decision to see the policies and the commit behind it.
+See which data plane answered each one, filter any column, and find your filters where you left them when you come back.
 
 <p align="center">
-  <img src="assets/screens/decision-logs.png" alt="The Decision logs page over the last 24 hours: 10,313 decisions, 7,217 permits and 3,096 denies, a p50 of 229 µs and a p95 of 566 µs, on a timeline of the day; below, the records of the control plane local, newest first, each with its time, ledger, outcome, subject, action, resource, policies and latency; the first record is open as JSON." width="820">
+  <img src="assets/screens/decision-logs.png" alt="The Decision logs page over the last 24 hours: 8,999 decisions of order-platform, 7,556 permits, 1,391 denies and 52 others, p50 1.1 ms and p95 3.2 ms, on a timeline busier in the working hours; below, the decisions newest first, each with its ledger, the data plane that answered, lab-a or lab-b with its short member id, its outcome, subject, action, resource, deciding policy and latency." width="820">
 </p>
 
 ### Every zone and ledger, in one place
@@ -203,9 +205,10 @@ The playground ships three suites to start from.
 Every program that calls Permguard is a service account of your Authority Plane: your checkout service, your release pipeline, your nightly export, and Permguard Admin itself.
 Create one, give it exactly the operations it needs, add an access key, and it obtains short-lived tokens that every plane checks by itself.
 See every token issued, revoke one in a click, suspend an account and every token it holds is refused.
+Every list filters, and the token Permguard Admin itself acts with is marked: revoke it, and the application obtains another at once.
 
 <p align="center">
-  <img src="assets/screens/service-accounts.png" alt="The Service Accounts page of the Authority section: five accounts of the entry local, admin the administrator with every operation, billing, checkout-service and ci-release active with their scopes, audit-export suspended; below, the four valid tokens the Authority Plane issued, each with its account, access key, scopes, issue and expiry; on the right, checkout-service open: its scope decision.evaluate on plane/data/*, its access key, last used today, and its token." width="820">
+  <img src="assets/screens/service-accounts.png" alt="The Service Accounts page of the Authority section in three boxes: five accounts of the entry local, admin the administrator with every operation, billing, checkout-service and ci-release active with their scopes, audit-export suspended; below them, the valid tokens the Authority Plane issued, filtered by account, status and text, the token this application acts with marked; beside them, checkout-service open, with its scope decision.evaluate on plane/data/*, its access key and its token." width="820">
 </p>
 
 <details>
