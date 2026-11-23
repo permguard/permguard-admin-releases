@@ -151,7 +151,7 @@ TLS listener stays on container loopback at its standard `5444` port.
 The committed `playground/workspace/.keep` is only a placeholder. Everything the application writes
 below that folder is intentionally ignored.
 
-## Decision lineage: pipelines over the decision log
+## Open Decision Lineage: pipelines over the decision log
 
 The decision log is where analysis starts: a SOC rule, a threat intelligence feed, an anomaly score.
 The playground ships three such pipelines, simulated, in `pipelines/`: a small Python application that follows the decision log of `commerce/order-platform` and traces what each pipeline does with it as [Open Decision Lineage 0.1](https://opengov.permguard.com/specs/0.1/open-decision-lineage/), standard OpenTelemetry spans with `odl.*` attributes.
@@ -169,7 +169,7 @@ To see them:
 
 1. In Permguard Admin, open **Settings › Observability** and turn the receiver on; on Linux, set its listen address to `0.0.0.0` so the container can reach it.
 2. Start the pipelines: `task playground:docker:pipelines`, `make playground-docker-pipelines` or `.\playground\Playground.ps1 pipelines`.
-3. Open **Traces › Decision lineage**: choose a pipeline, select a step in its graph, open a batch to read its trace.
+3. Open **Traces › Open Decision Lineage**: choose a pipeline, select a step in its graph, open a batch to read its trace.
 
 The pipelines send to `http://host.docker.internal:14317` unless `ODL_ENDPOINT` names another OTLP/gRPC endpoint.
 Run without Docker, against a Permguard Admin lab, they name its control plane and its authority: `PERMGUARD_CONTROL_ENDPOINT=https://127.0.0.1:6443 PERMGUARD_TLS_CA_FILE=~/.permguard/admin/labs/<id>/tls/ca.pem python pipelines/app.py`, after `pip install -r pipelines/requirements.txt`.

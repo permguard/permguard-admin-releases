@@ -7,7 +7,7 @@ The app follows the decision log of `commerce/order-platform` on the playground'
 and runs three pipelines over it, each a few steps, each emitting standard OpenTelemetry spans
 with the `odl.*` attributes of Open Decision Lineage 0.1
 (https://opengov.permguard.com/specs/0.1/open-decision-lineage/), which Permguard Admin reads in
-Traces > Decision lineage:
+Traces > Open Decision Lineage:
 
 - privilege-escalation: reads decisions, enriches the identity, detects escalation, writes STIX
   sightings and scores alerts for the SOC;
