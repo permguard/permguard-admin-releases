@@ -1,40 +1,284 @@
-Permguard Admin — Binary License
+Permguard Admin — Binary Licence Agreement
+
+Version 2 — 23 November 2026
 
 Copyright (c) 2022 Nitro Agility S.r.l. All rights reserved.
 
-1. Grant. Nitro Agility S.r.l. ("Licensor") grants you a free, non-exclusive,
-   non-transferable, revocable license to install and use the unmodified
-   Permguard Admin binaries published in this repository ("Software"), for
-   your own internal purposes.
+This Binary Licence Agreement (the "Agreement") is between Nitro Agility
+S.r.l., a company incorporated under the laws of Italy, with registered office
+at Via F. Parri 44, 75100 Matera (MT), Italy, VAT number and tax code
+01364090777, registered with the Register of Companies of Matera under REA
+number MT-203101 (the "Licensor"), and the business or professional that
+installs, copies or uses the Software ("You").
 
-2. Restrictions. You may not, and may not allow others to:
-   a. redistribute, sell, rent, lease, sublicense or otherwise make the
-      Software available to third parties, including by mirroring the
-      installers or bundling them with other products;
-   b. modify, adapt, translate or create derivative works of the Software;
-   c. reverse engineer, decompile or disassemble the Software, except to the
-      extent applicable law expressly permits it notwithstanding this limit;
-   d. remove or alter any copyright, trademark or license notice.
+READ THIS AGREEMENT BEFORE INSTALLING OR USING THE SOFTWARE. BY INSTALLING,
+COPYING OR USING THE SOFTWARE YOU ACCEPT THIS AGREEMENT. IF YOU DO NOT ACCEPT
+IT, DO NOT INSTALL, COPY OR USE THE SOFTWARE.
 
-3. Third-party components. The Software includes open source components
-   licensed under their own terms, listed in THIRD_PARTY_NOTICES.md. Nothing in
-   this license limits your rights under those terms.
 
-4. Trademarks. No right is granted to use the names or logos of Permguard or
-   Nitro Agility S.r.l.
+1. DEFINITIONS
 
-5. No warranty. The Software is provided "as is", without warranty of any
-   kind, express or implied, including merchantability, fitness for a
-   particular purpose and non-infringement.
+   "Software" means Permguard Admin in object code only: the executables,
+   installers, packages, container images, updates and upgrades, and the
+   documentation published with them, made available by the Licensor through
+   an Official Channel. The Software never includes its source code.
 
-6. Limitation of liability. To the maximum extent permitted by law, the
-   Licensor is not liable for any damages arising from the use of, or the
-   inability to use, the Software.
+   "Official Channel" means a distribution channel operated or expressly
+   authorised in writing by the Licensor: the releases of the GitHub
+   repository permguard/permguard-admin-releases, the website permguard.com,
+   the Homebrew tap permguard/homebrew-tap, and the update mechanism built
+   into the Software.
 
-7. Termination. This license ends automatically if you breach it; you must
-   then stop using and delete the Software.
+   "Accompanying Materials" means the files published alongside the Software,
+   or written by the Software into Your workspace as samples, that carry
+   their own licence notice, such as installation scripts, sample
+   configurations, sample policies and the playground.
 
-8. Governing law. This license is governed by the laws of Italy; the courts
-   of Matera have exclusive jurisdiction.
+   "Third-Party Components" means the open source packages included in the
+   Software and listed in THIRD_PARTY_NOTICES.md.
+
+
+2. ELIGIBILITY
+
+   2.1 The Software is licensed only to businesses and professionals, for use
+       in the course of their trade, business, craft or profession. It is not
+       licensed to consumers, as defined by Article 3 of Italian Legislative
+       Decree 206/2005 and by the corresponding laws of other jurisdictions.
+       By accepting this Agreement You declare that You are not acting as a
+       consumer.
+
+   2.2 If You accept this Agreement on behalf of an organisation, You declare
+       that You have the authority to bind it, and "You" means that
+       organisation.
+
+
+3. GRANT OF LICENCE
+
+   3.1 Subject to Your compliance with this Agreement, the Licensor grants You
+       a free of charge, non-exclusive, non-transferable, non-sublicensable,
+       revocable licence to install and use the Software, unmodified, for Your
+       own internal business purposes.
+
+   3.2 Your employees and the contractors acting on Your behalf may use the
+       Software under this Agreement. You are responsible for their compliance
+       with it.
+
+   3.3 You may make the copies of the Software reasonably necessary for
+       installation, backup and disaster recovery. Each copy must keep every
+       notice the Software carries.
+
+
+4. OWNERSHIP
+
+   4.1 The Software is licensed, not sold. The Licensor and its licensors
+       retain all right, title and interest in and to the Software, including
+       all copyright, trade secrets, know-how and other intellectual property
+       rights in it.
+
+   4.2 The source code, the internal structure and the organisation of the
+       Software are confidential information and trade secrets of the
+       Licensor. This Agreement grants no right to the source code.
+
+   4.3 All rights not expressly granted in this Agreement are reserved. No
+       licence is granted by implication, estoppel or otherwise.
+
+
+5. RESTRICTIONS
+
+   You may not, and may not allow or help any third party to:
+
+   a. distribute, publish, sell, rent, lease, lend, sublicense, assign or
+      otherwise make the Software available to any third party, including by
+      mirroring or re-hosting its installers, packages or images, or by
+      bundling it with other products; the Software may be obtained only from
+      an Official Channel;
+   b. make the Software available to third parties as a hosted, managed,
+      remote-access or time-sharing service;
+   c. modify, adapt, translate, patch or create derivative works of the
+      Software;
+   d. reverse engineer, decompile, disassemble, extract the embedded
+      resources of, or otherwise attempt to derive the source code, internal
+      structure or algorithms of the Software, except to the extent that
+      Articles 64-ter(3) and 64-quater of Italian Law 633/1941, implementing
+      Articles 5(3) and 6 of Directive 2009/24/EC, or other mandatory law,
+      expressly permit it notwithstanding a contractual prohibition; in that
+      case You must first ask the Licensor in writing for the information
+      You need, and limit the activity to what that law allows;
+   e. circumvent, disable or interfere with any technical measure of the
+      Software, including the verification of the signatures of its updates;
+   f. use the Software, or any information obtained from it, to develop,
+      train or improve a product or service that competes with it;
+   g. remove, alter or obscure any copyright, trademark, licence or
+      confidentiality notice of the Software;
+   h. use the Software in breach of any applicable law, including export
+      control and sanctions laws.
+
+
+6. THIRD-PARTY COMPONENTS AND ACCOMPANYING MATERIALS
+
+   6.1 Each Third-Party Component is licensed under its own terms, listed in
+       THIRD_PARTY_NOTICES.md. Where those terms grant You rights in a
+       Third-Party Component, those rights apply to that component only, and
+       nothing in this Agreement limits them.
+
+   6.2 The Accompanying Materials are licensed under the notice each file
+       carries. A file published by the Licensor without its own licence
+       notice is governed by this Agreement.
+
+
+7. PREVIEW, CHANGES AND UPDATES
+
+   7.1 The Software is a preview release. It is not intended for production
+       use, and its features, behaviour and file formats may change without
+       notice. Any use of it in production is at Your own risk.
+
+   7.2 The Licensor may modify, suspend or discontinue the Software, or any
+       part of it, at any time and without liability.
+
+   7.3 The Licensor has no obligation to provide support, maintenance,
+       corrections, updates or upgrades. Any update or upgrade the Licensor
+       provides is part of the Software and is governed by this Agreement,
+       or by the version of this Agreement that accompanies it.
+
+
+8. YOUR SYSTEMS AND YOUR DATA
+
+   8.1 The Software runs on Your computers and acts on the servers, ledgers,
+       policies, keys, accounts and tokens that You configure it to reach.
+       Every operation performed through the Software, including publishing a
+       policy, issuing or revoking a credential and approving a member, is
+       Your act, and You alone are responsible for it and for its effects.
+
+   8.2 You are solely responsible for the configuration and security of Your
+       systems and credentials, for backups of Your data, and for verifying
+       the results the Software displays before relying on them.
+
+   8.3 The verdicts, decisions, diagrams, analytics, traces and governance
+       views the Software displays are technical aids. They are not legal,
+       audit or compliance advice, nor a certification of any kind. Any name,
+       citation or legal reference they show comes from Your records.
+
+   8.4 The Software does not send Your data to the Licensor. To check for
+       updates and releases it requests public files from GitHub, which
+       receives the technical data any network request carries, such as Your
+       IP address, under its own terms.
+
+
+9. NO WARRANTY
+
+   TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE SOFTWARE IS PROVIDED
+   FREE OF CHARGE, "AS IS", "AS AVAILABLE" AND WITH ALL FAULTS. THE LICENSOR
+   DISCLAIMS ALL WARRANTIES AND CONDITIONS, WHETHER EXPRESS, IMPLIED,
+   STATUTORY OR OTHERWISE, INCLUDING ANY WARRANTY FOR DEFECTS, OF
+   MERCHANTABILITY, SATISFACTORY QUALITY, FITNESS FOR A PARTICULAR PURPOSE,
+   ACCURACY, SECURITY, NON-INFRINGEMENT, AND THAT THE SOFTWARE WILL BE
+   UNINTERRUPTED, ERROR-FREE OR COMPATIBLE WITH YOUR SYSTEMS. YOU BEAR THE
+   ENTIRE RISK AS TO THE USE, QUALITY AND PERFORMANCE OF THE SOFTWARE.
+
+
+10. LIMITATION OF LIABILITY
+
+   10.1 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR, ITS
+        AFFILIATES, DIRECTORS, EMPLOYEES AND CONTRACTORS SHALL NOT BE LIABLE,
+        UNDER ANY THEORY OF LIABILITY, FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+        CONSEQUENTIAL, EXEMPLARY OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
+        PROFITS, REVENUE, BUSINESS, GOODWILL OR DATA, SECURITY INCIDENT,
+        UNAUTHORISED ACCESS, SERVICE INTERRUPTION, REGULATORY FINE OR COST OF
+        SUBSTITUTE GOODS OR SERVICES, ARISING OUT OF OR IN CONNECTION WITH
+        THE SOFTWARE OR THIS AGREEMENT, EVEN IF ADVISED OF THEIR POSSIBILITY.
+
+   10.2 TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE TOTAL
+        AGGREGATE LIABILITY OF THE LICENSOR ARISING OUT OF OR IN CONNECTION
+        WITH THE SOFTWARE OR THIS AGREEMENT SHALL NOT EXCEED ONE HUNDRED EURO
+        (EUR 100).
+
+   10.3 Nothing in this Agreement excludes or limits liability for wilful
+        misconduct (dolo) or gross negligence (colpa grave) under Article 1229
+        of the Italian Civil Code, for death or personal injury, or any other
+        liability that cannot be excluded or limited under mandatory law,
+        including product liability law.
+
+
+11. INDEMNITY
+
+   You shall indemnify and hold harmless the Licensor, its affiliates,
+   directors, employees and contractors from and against any claim brought by
+   a third party, and any resulting loss, damage, fine, cost and reasonable
+   legal fee, arising out of Your breach of this Agreement, or out of the
+   operations You perform through the Software on Your or third-party
+   systems.
+
+
+12. TERM AND TERMINATION
+
+   12.1 This Agreement takes effect when You accept it and continues until it
+        is terminated.
+
+   12.2 The Licensor may terminate this Agreement, or revoke the licence, at
+        any time and for any reason, by notice to You or by publishing the
+        termination on an Official Channel. This Agreement terminates
+        automatically and immediately if You breach any of its terms.
+
+   12.3 On termination You must stop using the Software and delete every copy
+        of it in Your possession or control.
+
+   12.4 Sections 4, 5, 8, 9, 10, 11, 12.3, 13, 14 and 15 survive termination.
+
+
+13. TRADEMARKS
+
+   This Agreement grants no right to use the names, logos or trademarks of
+   Permguard or of Nitro Agility S.r.l., except to refer to the Software
+   accurately and as permitted by the Permguard Trademark Policy.
+
+
+14. GENERAL
+
+   14.1 This Agreement is the entire agreement between You and the Licensor
+        concerning the Software and supersedes any prior version and any
+        other communication about it.
+
+   14.2 If any provision of this Agreement is held invalid or unenforceable,
+        it shall be limited to the minimum extent necessary, and the other
+        provisions remain in full force.
+
+   14.3 A failure or delay of the Licensor in exercising a right is not a
+        waiver of it.
+
+   14.4 You may not assign or transfer this Agreement without the prior
+        written consent of the Licensor. The Licensor may assign it freely.
+
+   14.5 The Licensor may publish new versions of this Agreement. A new
+        version applies to the Software it accompanies, and to Your continued
+        use of the Software after You have accepted it.
+
+   14.6 This Agreement is written in English. Any translation is for
+        convenience only, and the English version prevails.
+
+
+15. GOVERNING LAW AND JURISDICTION
+
+   15.1 This Agreement is governed by the laws of Italy, excluding its
+        conflict of laws rules and the United Nations Convention on Contracts
+        for the International Sale of Goods.
+
+   15.2 The courts of Matera, Italy, have exclusive jurisdiction over any
+        dispute arising out of or in connection with this Agreement, without
+        prejudice to the competence that mandatory law assigns to the
+        specialised business sections (sezioni specializzate in materia di
+        impresa) for that district. The Licensor may nevertheless seek interim
+        or injunctive relief to protect its intellectual property before any
+        competent court.
+
+
+16. SPECIFIC APPROVAL
+
+   Under Articles 1341 and 1342 of the Italian Civil Code, You specifically
+   approve, by a separate act of acceptance, the following clauses: 2
+   (Eligibility), 5 (Restrictions), 7 (Preview, changes and updates), 8
+   (Your systems and your data), 9 (No warranty), 10 (Limitation of
+   liability), 11 (Indemnity), 12 (Term and termination), 14.4 and 14.5
+   (Assignment and new versions) and 15 (Governing law and jurisdiction).
+
 
 Contact: opensource@permguard.com

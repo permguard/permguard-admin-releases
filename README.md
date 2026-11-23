@@ -380,6 +380,9 @@ Start Permguard Admin, choose a folder for your workspace, and connect it to a P
 
 ## License
 
-Permguard Admin is free to download and use under the terms in [LICENSE](LICENSE).
+Permguard Admin is free to download and use, by businesses and professionals, under the Binary Licence Agreement in [LICENSE](LICENSE): read it before installing, because installing or using the application accepts it.
+It is distributed as binaries only, from this repository, [permguard.com](https://permguard.com), the Permguard Homebrew tap and its own updater; its source code is not published.
+It is provided as is, without warranty, and may not be redistributed, modified, reverse engineered or offered as a service.
 The open source components it includes, and their licences, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The install scripts and the playground carry their own Apache-2.0 headers, so they can be adapted freely.
 Permguard® is a registered trademark of Nitro Agility S.r.l.
