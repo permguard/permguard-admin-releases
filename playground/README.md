@@ -169,11 +169,33 @@ To see them:
 
 1. In Permguard Admin, open **Settings › Observability** and turn the receiver on; on Linux, set its listen address to `0.0.0.0` so the container can reach it.
 2. Start the pipelines: `task playground:docker:pipelines`, `make playground-docker-pipelines` or `.\playground\Playground.ps1 pipelines`.
-3. Open **Traces › Open Decision Lineage**: choose a pipeline, select a step in its graph, open a batch to read its trace.
+3. Open **Governance › Open Decision Lineage**: choose a pipeline, select a step in its graph, open a batch to read its trace.
 
 The pipelines send to `http://host.docker.internal:14317` unless `ODL_ENDPOINT` names another OTLP/gRPC endpoint.
 Run without Docker, against a Permguard Admin lab, they name its control plane and its authority: `PERMGUARD_CONTROL_ENDPOINT=https://127.0.0.1:6443 PERMGUARD_TLS_CA_FILE=~/.permguard/admin/labs/<id>/tls/ca.pem python pipelines/app.py`, after `pip install -r pipelines/requirements.txt`.
 `task playground:docker:pipelines:stop` stops them.
+
+## Open Compliance Evidence: the desk that takes up the alerts
+
+The same application runs a compliance desk.
+Every two minutes or so it takes up an alert `score-risk` wrote to `alerts/soc` and opens a case of [Open Compliance Evidence 0.1](https://opengov.permguard.com/specs/0.1/open-compliance-evidence/), linked to the alert's span with `caused_by`.
+The desk assesses it under the NIST CSF the playground's invented organisation adopted, tells leadership when it is an incident, and, when personal data is involved, owes the GDPR 33(1) notification.
+
+| Obligation               | Cited as                    | Due                                              |
+| ------------------------ | --------------------------- | ------------------------------------------------ |
+| declare the incident     | `std:nist-csf-2.0` DE.AE-08 | 10 minutes, by the playground's invented IR plan |
+| inform senior leadership | `std:nist-csf-2.0` RS.CO-02 | 15 minutes, by the same plan                     |
+| notify the authority     | `eu-gdpr` 33(1)             | 72 hours from awareness, as the law sets         |
+| document the breach      | `eu-gdpr` 33(5)             | none                                             |
+
+The plan's deadlines are minutes so the states move while you watch: most assessments are in time, some late, a few never made; most alerts are not incidents, and their cases are withdrawn.
+The GDPR deadline is the law's: it runs for three days, and its case stays open until the notification is recorded.
+
+An alert and the case that takes it up name the same business transaction: `ogs.transaction.ids` on the alert, `ogs.transaction.id` on the case's trigger, an HMAC of the decision with a key the playground holds, never the decision itself.
+`OGS_TRANSACTION_KEY` changes the key, `OCE_CASE_EVERY_SECONDS` how often a case opens.
+
+Open **Governance › Open Compliance Evidence**: the posture with its running clocks, each case as a flow on one time axis, the records as they came.
+The alerts nobody took up show in the posture of Open Decision Lineage.
 
 ## Scenario walkthrough
 
