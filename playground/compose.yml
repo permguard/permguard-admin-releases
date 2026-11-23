@@ -72,6 +72,11 @@ services:
       PERMGUARD_ZONE: commerce
       PERMGUARD_LEDGER: order-platform
       OTEL_EXPORTER_OTLP_ENDPOINT: ${ODL_ENDPOINT:-http://host.docker.internal:14317}
+      # The desk's catalog, served on 14380 and published on this machine's loopback, where
+      # Permguard Admin reads it.
+      OCL_CATALOG_URL: ${OCL_CATALOG_URL:-http://127.0.0.1:14380/ocl-catalog.json}
+    ports:
+      - "127.0.0.1:14380:14380"
     extra_hosts:
       - "host.docker.internal:host-gateway"
     read_only: true

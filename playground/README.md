@@ -194,6 +194,11 @@ The GDPR deadline is the law's: it runs for three days, and its case stays open 
 An alert and the case that takes it up name the same business transaction: `ogs.transaction.ids` on the alert, `ogs.transaction.id` on the case's trigger, an HMAC of the decision with a key the playground holds, never the decision itself.
 `OGS_TRANSACTION_KEY` changes the key, `OCL_CASE_EVERY_SECONDS` how often a case opens.
 
+The desk's records carry ids and references only: the names of the laws, how each reference is cited, what each obligation asks and the name of the event, in English, Italian, French and Spanish, are in the desk's [catalog](https://opengov.permguard.com/specs/0.1/open-compliance-lineage/catalog).
+The app serves it at `http://127.0.0.1:14380/ocl-catalog.json`, and its records name that URL and the catalog's digest; Permguard Admin reads it once, keeps it, and shows it in **Settings › Observability › Catalogs**.
+Admin reads `http` only from its own machine: when it runs elsewhere, publish the catalog by `https` on a host listed there, and name it with `OCL_CATALOG_URL`.
+`OCL_CATALOG_PORT` changes the port the app serves it on.
+
 Go to **Open Governance › Open Compliance Lineage**: the posture with its running clocks, each case as a flow on one time axis, the records as they came.
 The alerts nobody took up show in the posture of Open Decision Lineage.
 

@@ -23,13 +23,18 @@ pipelines replay the ones already read, so the page keeps moving.
 Every few minutes a compliance desk takes up an alert `score-risk` wrote: it opens a case of Open
 Compliance Lineage 0.1 (https://opengov.permguard.com/specs/0.1/open-compliance-lineage/), linked
 to the alert's span with `caused_by`, which Permguard Admin reads in Open Governance > Open Compliance
-Evidence. The desk assesses it under the NIST CSF the playground's organisation adopted, tells
+Lineage. The desk assesses it under the NIST CSF the playground's organisation adopted, tells
 leadership, and, when personal data is involved, owes the GDPR 33(1) notification. Its own deadlines
 are minutes, by the playground's invented incident plan, so the states move while you watch: met,
 late, overdue, withdrawn, closed. The GDPR deadline is the law's 72 hours.
 
 An alert and the case that takes it up name the same business transaction, `ogs.transaction.id`:
 an HMAC of the decision with a key the playground holds, never the decision itself.
+
+The desk's records carry ids and references only. What a person reads of them, the names of the
+laws, how each reference is cited, what each obligation asks, the name of the event, in English,
+Italian, French and Spanish, is in the desk's catalog: the app serves it over HTTP and its records
+point to it by URL and digest (https://opengov.permguard.com/specs/0.1/open-compliance-lineage/catalog).
 
 The spans are governance records, as Span-Native Governance asks of a producer
 (https://opengov.permguard.com/specs/0.1/span-native-governance/delivery): never sampled, and
@@ -47,12 +52,14 @@ import random
 import secrets
 import signal
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
 from dataclasses import dataclass, field
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from opentelemetry import trace
 from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExporter
@@ -72,6 +79,11 @@ REPLAY = os.environ.get("ODL_REPLAY", "1") != "0"
 TRANSACTION_KEY = os.environ.get("OGS_TRANSACTION_KEY", "permguard playground transaction key").encode()
 # How often the compliance desk takes up an alert, in seconds, at the earliest.
 CASE_EVERY = float(os.environ.get("OCL_CASE_EVERY_SECONDS", "120"))
+# Where the desk serves its catalog, and the URL its records name: the one Permguard Admin reads it
+# from. Admin reads http only from its own machine, so a URL beyond it is https, from a host listed
+# in Settings > Observability > Catalogs.
+CATALOG_PORT = int(os.environ.get("OCL_CATALOG_PORT", "14380"))
+CATALOG_URL = os.environ.get("OCL_CATALOG_URL", f"http://127.0.0.1:{CATALOG_PORT}/ocl-catalog.json")
 STREAM = f"decisions/{ZONE}/{LEDGER}"
 # An https control plane signed by a private authority, the lab's among them, names its CA file.
 CA_FILE = os.environ.get("PERMGUARD_TLS_CA_FILE")
@@ -345,7 +357,99 @@ class Pipeline:
 ORGANIZATION = "playground-commerce"
 # The playground's invented incident plan: its deadlines are minutes so the states move while you watch.
 PLAN = "org:playground-ir-plan"
-LAW_NAMES = {"std:nist-csf-2.0": "NIST CSF 2.0", "eu-gdpr": "GDPR"}
+
+
+def texts(en: str, it: str, fr: str, es: str) -> dict:
+    return {"en": en, "it": it, "fr": fr, "es": es}
+
+
+# The desk's catalog: what a person reads of the laws and events its records cite, in every language
+# it carries. A new edition is a new document with a new digest; records sent before keep the old one.
+CATALOG = {
+    "ocl_catalog": "0.1",
+    "id": f"{ORGANIZATION}/legal",
+    "version": "2026-11-23",
+    "default_language": "en",
+    "laws": {
+        "std:nist-csf-2.0": {
+            "name": {"en": "NIST CSF 2.0"},
+            "title": {"en": "NIST Cybersecurity Framework 2.0"},
+            "uri": "https://doi.org/10.6028/NIST.CSWP.29",
+            "version": "2024-02-26",
+            "provisions": {
+                "DE.AE.08": {
+                    "citation": {"en": "DE.AE-08"},
+                    "title": texts(
+                        "Declare an incident when the criteria are met",
+                        "Dichiarare un incidente quando i criteri sono soddisfatti",
+                        "Déclarer un incident lorsque les critères sont remplis",
+                        "Declarar un incidente cuando se cumplen los criterios",
+                    ),
+                },
+                "RS.CO.02": {
+                    "citation": {"en": "RS.CO-02"},
+                    "title": texts("Inform senior leadership", "Informare l'alta direzione", "Informer la direction", "Informar a la alta dirección"),
+                },
+            },
+        },
+        "eu-gdpr": {
+            "name": {"en": "GDPR", "fr": "RGPD", "es": "RGPD"},
+            "title": texts(
+                "General Data Protection Regulation",
+                "Regolamento generale sulla protezione dei dati",
+                "Règlement général sur la protection des données",
+                "Reglamento General de Protección de Datos",
+            ),
+            "jurisdiction": "eu",
+            "uri": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+            "version": "2016-05-04",
+            "provisions": {
+                "33.1": {
+                    "citation": {"en": "33(1)"},
+                    "title": texts("Notify the supervisory authority", "Notificare l'autorità di controllo", "Notifier l'autorité de contrôle", "Notificar a la autoridad de control"),
+                },
+                "33.5": {
+                    "citation": {"en": "33(5)"},
+                    "title": texts("Document the breach", "Documentare la violazione", "Documenter la violation", "Documentar la violación"),
+                },
+            },
+        },
+    },
+    "triggers": {
+        "adverse_event": {"name": texts("Adverse event", "Evento avverso", "Événement indésirable", "Evento adverso")},
+    },
+}
+# The bytes served are the bytes digested: the same document every time the app starts.
+CATALOG_BYTES = (json.dumps(CATALOG, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+CATALOG_DIGEST = "sha256:" + hashlib.sha256(CATALOG_BYTES).hexdigest()
+
+
+class CatalogHandler(BaseHTTPRequestHandler):
+    """Serves the catalog, and nothing else."""
+
+    def do_GET(self) -> None:  # noqa: N802 - the name http.server calls
+        if urllib.parse.urlsplit(self.path).path != "/ocl-catalog.json":
+            self.send_error(404)
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(CATALOG_BYTES)))
+        self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+        self.end_headers()
+        self.wfile.write(CATALOG_BYTES)
+
+    def log_message(self, format: str, *args) -> None:  # noqa: A002 - http.server's signature
+        log.debug("catalog: " + format, *args)
+
+
+def serve_catalog() -> None:
+    server = ThreadingHTTPServer(("0.0.0.0", CATALOG_PORT), CatalogHandler)
+    threading.Thread(target=server.serve_forever, name="catalog", daemon=True).start()
+    log.info("serving the desk's catalog on port %d, named %s (%s)", CATALOG_PORT, CATALOG_URL, CATALOG_DIGEST)
+
+
+def catalog_title(law_id: str, key: str) -> str | None:
+    return CATALOG["laws"].get(law_id, {}).get("provisions", {}).get(key, {}).get("title", {}).get("en")
 
 
 @dataclass
@@ -369,6 +473,8 @@ class ComplianceDesk:
                 "ocl.version": "0.1",
                 "ocl.organization.id": ORGANIZATION,
                 "ocl.organization.name": "Playground Commerce (invented)",
+                "ocl.catalog.url": CATALOG_URL,
+                "ocl.catalog.digest": CATALOG_DIGEST,
             }
         )
         self.provider = TracerProvider(resource=resource, sampler=ALWAYS_ON)
@@ -392,19 +498,18 @@ class ComplianceDesk:
 
     def obligation(self, case: Case, at: float, ident: str, name: str, action: str, law: tuple, due: float | None, **more) -> None:
         law_id, article, paragraph, version, role = law
-        # What the desk knows of each law it cites travels in the record: the Admin knows none.
+        # Ids and references only: names, citations and titles are in the catalog. The desk's own
+        # name for an obligation travels in the record when the catalog's title does not say it.
+        own_name = {} if catalog_title(law_id, f"{article}.{paragraph}") == name else {"ocl.obligation.name": name}
         attributes = {
             "ocl.obligation.id": ident,
-            "ocl.obligation.name": name,
             "ocl.obligation.action": action,
             "ocl.law.id": law_id,
-            "ocl.law.name": LAW_NAMES.get(law_id, law_id),
-            "ocl.law.citation": f"{article}({paragraph})" if article[0].isdigit() else f"{article}-{paragraph}",
             "ocl.law.article": article,
             "ocl.law.version": version,
             "ocl.party.role": role,
             "ocl.obligation.anchor": "awareness",
-        } | ({"ocl.law.paragraph": paragraph} if paragraph else {}) | ({"ocl.obligation.due": rfc3339(due)} if due else {})
+        } | own_name | ({"ocl.law.paragraph": paragraph} if paragraph else {}) | ({"ocl.obligation.due": rfc3339(due)} if due else {})
         self.record(case, "obligation", at, attributes | more)
 
     def action(self, case: Case, at: float, obligation: str, kind: str, actor: str, role: str, **more) -> None:
@@ -427,7 +532,6 @@ class ComplianceDesk:
                 "ocl.span.kind": "trigger",
                 "ocl.case.id": case_id,
                 "ocl.trigger.type": "adverse_event",
-                "ocl.trigger.name": "Adverse event",
                 "ocl.subject.id": f"{ZONE}-{LEDGER}",
                 "ocl.subject.type": "service",
                 "ogs.transaction.id": transaction,
@@ -540,6 +644,7 @@ PIPELINES = [
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     log.info("following %s on %s, sending Open Decision Lineage to %s", STREAM, CONTROL, OTLP)
+    serve_catalog()
     decisions = DecisionLog()
     # `docker stop` sends SIGTERM: stop as Ctrl+C does, so that the spans are flushed below.
     signal.signal(signal.SIGTERM, signal.default_int_handler)

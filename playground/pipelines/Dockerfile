@@ -11,4 +11,6 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 USER 65532:65532
+# The compliance desk serves its catalog here.
+EXPOSE 14380
 ENTRYPOINT ["python", "-I", "/app/app.py"]
