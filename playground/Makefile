@@ -10,7 +10,8 @@ export PERMGUARD_REGISTRY
 export PERMGUARD_VERSION
 
 .PHONY: docker-pull docker-up docker-bootstrap docker-demo docker-check \
-	docker-decisions docker-events docker-logs docker-down docker-reset \
+	docker-decisions docker-events docker-logs docker-pipelines docker-pipelines-stop \
+	docker-down docker-reset \
 	docker-destroy docker-uninstall
 
 docker-pull:
@@ -39,14 +40,21 @@ docker-events: docker-up
 docker-logs:
 	$(COMPOSE) logs -f permguard
 
+docker-pipelines: docker-up
+	$(COMPOSE) --profile pipelines up -d --build pipelines
+	$(COMPOSE) --profile pipelines logs -f pipelines
+
+docker-pipelines-stop:
+	$(COMPOSE) --profile pipelines stop pipelines
+
 docker-down:
-	$(COMPOSE) down --remove-orphans
+	$(COMPOSE) --profile pipelines down --remove-orphans
 
 docker-reset:
-	$(COMPOSE) down --volumes --remove-orphans
+	$(COMPOSE) --profile pipelines down --volumes --remove-orphans
 
 docker-destroy:
-	$(COMPOSE) --profile tools down --volumes --remove-orphans --rmi all
+	$(COMPOSE) --profile tools --profile pipelines down --volumes --remove-orphans --rmi all
 	-docker image rm $(CLI_IMAGE)
 
 docker-uninstall: docker-destroy

@@ -128,22 +128,34 @@ tasks:
     cmds:
       - "{{.COMPOSE}} logs -f permguard"
 
+  docker:pipelines:
+    desc: Start the simulated pipelines that send Open Decision Lineage to Permguard Admin.
+    deps: [docker:up]
+    cmds:
+      - "{{.COMPOSE}} --profile pipelines up -d --build pipelines"
+      - "{{.COMPOSE}} --profile pipelines logs -f pipelines"
+
+  docker:pipelines:stop:
+    desc: Stop the simulated pipelines.
+    cmds:
+      - "{{.COMPOSE}} --profile pipelines stop pipelines"
+
   docker:down:
     desc: Stop the Docker playground while preserving its named data volume.
     cmds:
-      - "{{.COMPOSE}} down --remove-orphans"
+      - "{{.COMPOSE}} --profile pipelines down --remove-orphans"
 
   docker:reset:
     desc: Stop the Docker playground and delete its catalog, decisions, events, and keys.
     prompt: This permanently deletes the playground Docker volume. Continue?
     cmds:
-      - "{{.COMPOSE}} down --volumes --remove-orphans"
+      - "{{.COMPOSE}} --profile pipelines down --volumes --remove-orphans"
 
   docker:destroy:
     aliases: [docker:uninstall]
     desc: Uninstall the Docker playground, including its data volume and selected Permguard images.
     prompt: This deletes every playground container, network, volume, and selected Permguard image. Continue?
     cmds:
-      - "{{.COMPOSE}} --profile tools down --volumes --remove-orphans --rmi all"
+      - "{{.COMPOSE}} --profile tools --profile pipelines down --volumes --remove-orphans --rmi all"
       - cmd: docker image rm "{{.REGISTRY}}/cli:{{.VERSION}}"
         ignore_error: true

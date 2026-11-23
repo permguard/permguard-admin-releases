@@ -77,6 +77,7 @@ Useful commands:
 | Read decision logs | `task playground:docker:decisions` | `make playground-docker-decisions` | `.\playground\Playground.ps1 decisions` |
 | Read Dogwood events | `task playground:docker:events` | `make playground-docker-events` | `.\playground\Playground.ps1 events` |
 | Follow server logs | `task playground:docker:logs` | `make playground-docker-logs` | `.\playground\Playground.ps1 logs` |
+| Run the simulated pipelines | `task playground:docker:pipelines` | `make playground-docker-pipelines` | `.\playground\Playground.ps1 pipelines` |
 | Stop and preserve data | `task playground:docker:down` | `make playground-docker-down` | `.\playground\Playground.ps1 down` |
 | Stop and delete all demo data | `task playground:docker:reset` | `make playground-docker-reset` | `.\playground\Playground.ps1 reset` |
 | Uninstall everything | `task playground:docker:destroy` | `make playground-docker-destroy` | `.\playground\Playground.ps1 destroy` |
@@ -149,6 +150,29 @@ TLS listener stays on container loopback at its standard `5444` port.
 
 The committed `playground/workspace/.keep` is only a placeholder. Everything the application writes
 below that folder is intentionally ignored.
+
+## Decision lineage: pipelines over the decision log
+
+The decision log is where analysis starts: a SOC rule, a threat intelligence feed, an anomaly score.
+The playground ships three such pipelines, simulated, in `pipelines/`: a small Python application that follows the decision log of `commerce/order-platform` and traces what each pipeline does with it as Open Decision Lineage, standard OpenTelemetry spans with `odl.*` attributes.
+
+| Pipeline               | Steps                                                                             | Writes                         |
+| ---------------------- | --------------------------------------------------------------------------------- | ------------------------------ |
+| `privilege-escalation` | read the decisions, enrich the identity, detect escalation, score the risk        | `stix/sightings`, `alerts/soc` |
+| `soc-alerting`         | ingest the decisions by group id, correlate them, route the alerts                | `soc/alerts`                   |
+| `anomaly-scoring`      | read, featurise and score the decisions, publish indicators; stalls now and then  | `cti/indicators`               |
+
+Durations, failures and results are random; the decision ids are the server's, so a batch's lineage opens the decisions it read in Permguard Admin.
+When no new decision arrives, the pipelines replay those already read, so the traces keep coming.
+
+To see them:
+
+1. In Permguard Admin, open **Settings › Traces** and turn the receiver on; on Linux, set its listen address to `0.0.0.0` so the container can reach it.
+2. Start the pipelines: `task playground:docker:pipelines`, `make playground-docker-pipelines` or `.\playground\Playground.ps1 pipelines`.
+3. Open **Traces › Decision lineage**: choose a pipeline, select a step in its graph, open a batch to read its trace.
+
+The pipelines send to `http://host.docker.internal:14317` unless `ODL_ENDPOINT` names another OTLP/gRPC endpoint.
+`task playground:docker:pipelines:stop` stops them.
 
 ## Scenario walkthrough
 

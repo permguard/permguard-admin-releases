@@ -58,5 +58,26 @@ services:
     entrypoint: ["/playground/scripts/docker-run.sh"]
     command: ["help"]
 
+  # Pipelines that analyse the decision log, simulated, traced as Open Decision Lineage and sent
+  # to Permguard Admin's trace receiver (Settings > Traces), by default on this machine's 14317.
+  pipelines:
+    build:
+      context: ./pipelines
+    profiles: [pipelines]
+    depends_on:
+      permguard:
+        condition: service_started
+    environment:
+      PERMGUARD_CONTROL_ENDPOINT: http://permguard:6443
+      PERMGUARD_ZONE: commerce
+      PERMGUARD_LEDGER: order-platform
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${ODL_ENDPOINT:-http://host.docker.internal:14317}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
 volumes:
   permguard-data:

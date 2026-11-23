@@ -5,7 +5,7 @@
 param(
     [Parameter(Position = 0)]
     [ValidateSet(
-        "pull", "up", "bootstrap", "demo", "check", "decisions", "events",
+        "pull", "up", "bootstrap", "demo", "check", "decisions", "events", "pipelines",
         "logs", "down", "reset", "destroy", "uninstall"
     )]
     [string]$Action = "demo"
@@ -55,7 +55,7 @@ function Publish-Playground {
 }
 
 function Remove-Playground {
-    Invoke-Compose --profile tools down --volumes --remove-orphans --rmi all
+    Invoke-Compose --profile tools --profile pipelines down --volumes --remove-orphans --rmi all
 
     & docker image inspect $CliImage *> $null
     if ($LASTEXITCODE -eq 0) {
@@ -99,8 +99,13 @@ switch ($Action) {
     "logs" {
         Invoke-Compose logs -f permguard
     }
+    "pipelines" {
+        Start-Playground
+        Invoke-Compose --profile pipelines up -d --build pipelines
+        Invoke-Compose --profile pipelines logs -f pipelines
+    }
     "down" {
-        Invoke-Compose down --remove-orphans
+        Invoke-Compose --profile pipelines down --remove-orphans
     }
     "reset" {
         $answer = Read-Host "Delete the playground catalog, decisions, events, and keys? Type YES"
@@ -108,7 +113,7 @@ switch ($Action) {
             Write-Host "Reset cancelled."
             exit 0
         }
-        Invoke-Compose down --volumes --remove-orphans
+        Invoke-Compose --profile pipelines down --volumes --remove-orphans
     }
     { $_ -in @("destroy", "uninstall") } {
         $answer = Read-Host "Delete every playground container, network, volume, and selected Permguard image? Type YES"
