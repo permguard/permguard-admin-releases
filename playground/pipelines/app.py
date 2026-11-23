@@ -5,7 +5,9 @@
 
 The app follows the decision log of `commerce/order-platform` on the playground's control plane
 and runs three pipelines over it, each a few steps, each emitting standard OpenTelemetry spans
-with the `odl.*` attributes Permguard Admin reads in Traces > Decision lineage:
+with the `odl.*` attributes of Open Decision Lineage 0.1
+(https://opengov.permguard.com/specs/0.1/open-decision-lineage/), which Permguard Admin reads in
+Traces > Decision lineage:
 
 - privilege-escalation: reads decisions, enriches the identity, detects escalation, writes STIX
   sightings and scores alerts for the SOC;
@@ -16,6 +18,10 @@ with the `odl.*` attributes Permguard Admin reads in Traces > Decision lineage:
 The work is simulated: durations, failures and results are random; the decision ids are real, so
 each batch's lineage opens the decisions in Decision logs. When no new decision arrives, the
 pipelines replay the ones already read, so the page keeps moving.
+
+The spans are governance records, as Span-Native Governance asks of a producer
+(https://opengov.permguard.com/specs/0.1/span-native-governance/delivery): never sampled, and
+flushed before the app stops, whether by Ctrl+C or by `docker stop`.
 """
 
 from __future__ import annotations
@@ -25,6 +31,7 @@ import logging
 import os
 import random
 import secrets
+import signal
 import ssl
 import time
 import urllib.error
@@ -38,6 +45,7 @@ from opentelemetry.exporter.otlp.proto.grpc.trace_exporter import OTLPSpanExport
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor
+from opentelemetry.sdk.trace.sampling import ALWAYS_ON
 from opentelemetry.trace import Status, StatusCode
 
 CONTROL = os.environ.get("PERMGUARD_CONTROL_ENDPOINT", "http://127.0.0.1:6443").rstrip("/")
@@ -177,13 +185,14 @@ class Pipeline:
             resource = Resource.create(
                 {
                     "service.name": f"{self.id}-{worker}",
-                    "odl.version": "1",
+                    "odl.version": "0.1",
                     "odl.pipeline.id": self.id,
                     "odl.pipeline.name": self.name,
                     "odl.pipeline.version": self.version,
                 }
             )
-            provider = TracerProvider(resource=resource)
+            # Always on, whatever OTEL_TRACES_SAMPLER says: a governance record is never sampled.
+            provider = TracerProvider(resource=resource, sampler=ALWAYS_ON)
             provider.add_span_processor(BatchSpanProcessor(OTLPSpanExporter(endpoint=OTLP, insecure=True)))
             self.tracers[worker] = (provider, provider.get_tracer("permguard.playground.pipelines"))
 
@@ -339,6 +348,8 @@ def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     log.info("following %s on %s, sending Open Decision Lineage to %s", STREAM, CONTROL, OTLP)
     decisions = DecisionLog()
+    # `docker stop` sends SIGTERM: stop as Ctrl+C does, so that the spans are flushed below.
+    signal.signal(signal.SIGTERM, signal.default_int_handler)
     try:
         while True:
             fresh = decisions.read()

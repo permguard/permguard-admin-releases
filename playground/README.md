@@ -154,7 +154,7 @@ below that folder is intentionally ignored.
 ## Decision lineage: pipelines over the decision log
 
 The decision log is where analysis starts: a SOC rule, a threat intelligence feed, an anomaly score.
-The playground ships three such pipelines, simulated, in `pipelines/`: a small Python application that follows the decision log of `commerce/order-platform` and traces what each pipeline does with it as Open Decision Lineage, standard OpenTelemetry spans with `odl.*` attributes.
+The playground ships three such pipelines, simulated, in `pipelines/`: a small Python application that follows the decision log of `commerce/order-platform` and traces what each pipeline does with it as [Open Decision Lineage 0.1](https://opengov.permguard.com/specs/0.1/open-decision-lineage/), standard OpenTelemetry spans with `odl.*` attributes.
 
 | Pipeline               | Steps                                                                             | Writes                         |
 | ---------------------- | --------------------------------------------------------------------------------- | ------------------------------ |
