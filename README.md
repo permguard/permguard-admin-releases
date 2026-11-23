@@ -37,16 +37,17 @@ SPDX-License-Identifier: LicenseRef-Permguard-Admin-Binary
 
 Permguard Admin is for the people who administer [Permguard](https://github.com/permguard/permguard).
 Connect it to your Control Planes and manage them from one window: the server that hosts them, the ledgers and policies they serve, the events and decisions they record.
+Point your pipelines and compliance processes at it, and it shows what they did with those decisions as [Open Governance](https://opengov.permguard.com) records: every pipeline's lineage, every compliance case, its clocks and its posture.
 No curl, no guessing: and when you want the command line, every ledger has its own, sandboxed.
 
 <p align="center">
-  <img src="assets/screens/observe.png" alt="The Observe page: the server of the current control plane, 127.0.0.1:5443, serving, with its transport and TLS, its lifecycle, components, version and round trip, a small topology of the Host with the Authority, Control and Data Planes it hosts, and a map of the surfaces to open." width="820">
+  <img src="assets/screens/overview.png" alt="The Overview page: the server of the current control plane, 127.0.0.1:5443, serving, with its transport and TLS, its lifecycle, components, version and round trip, a small topology of the Host with the Authority, Control and Data Planes it hosts, and a map of the surfaces to open." width="820">
 </p>
 
 ## What you can do
 
 <p align="center">
-  <img src="assets/sections.png" alt="Five sections. Explorer, observe: the Host and its planes, the live events, the decision logs. Ledgers, sync: clone with the CLI, pull when the head moves, read files and commits. Evaluations, ask and load: ask the data plane, run real suites as load, check every decision. Authority, grant: service accounts, their scopes and keys, the tokens issued. Settings, connect: control planes, TLS, each entry's credential, theme and language." width="820">
+  <img src="assets/sections.png" alt="Six sections. Explorer, observe: the Host, its planes, the live events, the decision logs. Open Governance, trace: pipelines' lineage, compliance cases, clocks and posture. Ledgers, sync: clone with the CLI, pull when it moves, read every commit. Evaluations, ask and load: ask the data plane, run real suites as load, check every decision. Authority, grant: service accounts, their scopes and keys, the tokens issued. Settings, connect: control planes, TLS, the OTLP receiver, theme and language." width="820">
 </p>
 
 ### See your deployment at a glance
@@ -88,6 +89,71 @@ See which data plane answered each one, filter any column, and find your filters
 <p align="center">
   <img src="assets/screens/decision-logs.png" alt="The Decision logs page over the last 24 hours: 8,999 decisions of order-platform, 7,556 permits, 1,391 denies and 52 others, p50 1.1 ms and p95 3.2 ms, on a timeline busier in the working hours; below, the decisions newest first, each with its ledger, the data plane that answered, lab-a or lab-b with its short member id, its outcome, subject, action, resource, deciding policy and latency." width="820">
 </p>
+
+### Open Governance: see what your pipelines and compliance processes did
+
+<p align="center">
+  <a href="https://opengov.permguard.com"><img src="assets/icons/open-governance.svg" alt="The Open Governance logo: an open ring around three spans in a waterfall." width="64"></a>
+</p>
+
+[Open Governance](https://opengov.permguard.com) is a family of open specifications for governance records written as standard OpenTelemetry spans.
+Your pipelines and compliance tools send OTLP traces to Permguard Admin, and it shows what they add up to, with the evidence one click away.
+
+|                                                       | Specification                                                                               | What it records                                                          |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| <img src="assets/icons/sng.svg" alt="SNG" width="22"> | [Span-Native Governance](https://opengov.permguard.com/specs/0.1/span-native-governance/)   | the model they all share: records as spans, state derived from them      |
+| <img src="assets/icons/odl.svg" alt="ODL" width="22"> | [Open Decision Lineage](https://opengov.permguard.com/specs/0.1/open-decision-lineage/)     | what your pipelines do with the decision logs                            |
+| <img src="assets/icons/ocl.svg" alt="OCL" width="22"> | [Open Compliance Lineage](https://opengov.permguard.com/specs/0.1/open-compliance-lineage/) | events that engage the law, the obligations they open, and what met each |
+| <img src="assets/icons/oho.svg" alt="OHO" width="22"> | Open Human Oversight, announced                                                             | people in the loop, and who held the authority                           |
+| <img src="assets/icons/oal.svg" alt="OAL" width="22"> | Open Agentic Loop, announced                                                                | what an AI agent does, and the authority each action rested on           |
+
+**Open Decision Lineage.**
+Pick a pipeline that analyses your decision logs and see its runs, its batches and its graph, with the path each batch took and the steps that failed.
+Open a batch to read its trace, and a decision in it to land on that decision.
+Its posture lists the pipelines failing or stalled, and the alerts nobody took up.
+
+<p align="center">
+  <img src="assets/screens/lineage-pipelines.png" alt="The Pipelines view of Open Decision Lineage over the last 24 hours: the pipeline Privilege escalation v5, with 3 runs, one stalled, 165 batches, 13.7K records read, 64 results, 2 failed batches and a p95 of 802 ms over a timeline of the day; below, its batches newest first, and the trace of the first one in Visual, beside the pipeline's facts and its runs." width="820">
+</p>
+
+<p align="center">
+  <img src="assets/screens/lineage-graph.png" alt="The graph of Privilege escalation v5: the decision log feeds read-decisions, then enrich-identity, then detect-escalation, beside the retired rules-engine drawn dimmed, then score-risk, which feeds publish-sightings and raise-alert, writing to stix/sightings and alerts/soc-tier1; each step shows its batches, records read and written, p50 latency and failures, and the path of the selected batch is highlighted." width="820">
+</p>
+
+**Open Compliance Lineage.**
+See the regulatory clocks still running, what is overdue, what nobody assessed, which human reviews are waiting, law by law and article by article.
+Each case reads as a flow on one time axis: the event, each obligation's due, the actions, the close.
+Follow one business transaction across both: the detection of a pipeline and the case it opened, side by side.
+Permguard Admin shows what was recorded against the deadlines your records give, never a verdict: not legal advice, not an audit, not a certification of compliance.
+
+<p align="center">
+  <img src="assets/screens/compliance-posture.png" alt="The Posture view of Open Compliance Lineage over the last 30 days: three running clocks, NIST SP 800-53 AU-6 b in 19 days, DORA 19(4)(c) final report in 26 days, GDPR 12(3) in 49 days; then 1 overdue obligation, 1 event nobody assessed, 2 waiting for their anchor, 1 human review waiting, 1 in conflict, 28 detections nobody triaged; below, the laws and standards with their roles, the GDPR register by article, and the overdue AI Act 14(5) obligation." width="820">
+</p>
+
+<details>
+<summary><b>A case, on one time axis</b></summary>
+
+<p align="center">
+  <img src="assets/screens/compliance-cases.png" alt="The Cases view of Open Compliance Lineage: the case payments-gateway, a major ICT-related incident under DORA, open on one time axis: the event on 18 November, DORA 18(1) classification performed with no deadline, 19(4)(a) initial notification and 19(4)(b) intermediate report performed by the due, and 19(4)(c) final report open, its bar running to its due." width="820">
+</p>
+
+<p align="center">
+  <img src="assets/screens/transaction.png" alt="The Business transaction dialog: the transaction txn-69c166c66ecf3679e3bed6e1, named by an OCL record, the open DORA case payments-gateway, and by an ODL record, the step notify-incident-desk of the pipeline ict-incident-triage writing to incidents/ict." width="820">
+</p>
+
+</details>
+
+Turn the receiver on in **Settings › Observability**: OTLP/gRPC on `14317`, OTLP/HTTP on `14318`, on your own computer unless you choose another address.
+No pipeline yet? *Add sample data* fills both pages with an invented day of pipelines and a month of compliance cases, and *Delete Traces* takes it out again.
+
+<details>
+<summary><b>Settings › Observability</b></summary>
+
+<p align="center">
+  <img src="assets/screens/observability.png" alt="The Observability page of Settings: the OpenTelemetry receiver on and receiving, OTLP/gRPC at 127.0.0.1:14317 and OTLP/HTTP at http://127.0.0.1:14318/v1/traces, with Add sample data and Delete Traces; below, how long each kind is kept, Open Decision Lineage 7 days, Open Compliance Lineage 1096 days." width="820">
+</p>
+
+</details>
 
 ### Every zone and ledger, in one place
 
@@ -219,6 +285,7 @@ Every list filters, and the token Permguard Admin itself acts with is marked: re
 </p>
 
 Copy it or save it to a file only you can read, then confirm you stored it: the Authority Plane keeps only its hash, and Permguard Admin keeps nothing.
+The file is never written inside your workspace folder.
 
 </details>
 
@@ -227,6 +294,7 @@ Copy it or save it to a file only you can read, then confirm you stored it: the 
 Add your local Control Plane, staging and production side by side, over HTTP or gRPC, with TLS and mutual TLS, calling each as one of its service accounts, or with a bearer token.
 No server yet? With Docker, Permguard Admin deploys a complete lab on your computer, its own Authority Plane included, and connects to it as its administrator.
 Switch between them from the top bar; a dot tells you at a glance which ones are online.
+Your token travels only over TLS whose certificate Permguard Admin verified: to an endpoint in the clear it sends none, and says why.
 
 <p align="center">
   <img src="assets/screens/control-planes.png" alt="The Control planes page: the local lab, a cluster of a Control Plane and two Data Planes, running, with its ports, the Authority Plane on 8443 and sample data; the entry acts as sa:admin, its access key and secret kept in the lab's private folder, with a button to its service accounts; below, the control plane local, active, current and locked because it has a clone." width="820">
@@ -271,6 +339,7 @@ Permguard Admin discovers it as the local server. See the playground README for 
 individual loading steps, and cleanup commands. To uninstall every playground container, volume,
 network and selected image, run `task playground:docker:destroy`, `make playground-docker-destroy`,
 or `.\playground\Playground.ps1 destroy`.
+`task playground:docker:pipelines` adds simulated pipelines over the decision log and a compliance desk that takes up their alerts: they send Open Decision Lineage and Open Compliance Lineage to Permguard Admin, so both Open Governance pages fill with live records.
 
 ## Download
 
@@ -366,7 +435,18 @@ If your system asks for confirmation the first time you open the application, co
 
 Permguard Admin needs nothing else installed: it carries the Permguard command line inside it, the same code, at the version it was built with.
 Inside the application it is also the terminal of every ledger; to use the command line in your own shell, install it on its own, see the [Permguard documentation](https://docs.permguard.com/).
-Start Permguard Admin, choose a folder for your workspace, and connect it to a Permguard server: on your own computer, it finds the local one by itself.
+The first time it starts, Permguard Admin shows its Binary Licence Agreement: read it to the end, confirm that you use it as a business or a professional, accept it and approve the clauses it names.
+It remembers your acceptance, and asks again only when a new version of the agreement comes with an update.
+Then choose a folder for your workspace, and connect it to a Permguard server: on your own computer, it finds the local one by itself.
+
+<details>
+<summary><b>The agreement, at first start</b></summary>
+
+<p align="center">
+  <img src="assets/screens/licence.png" alt="The first start: Before you start, Binary Licence Agreement, version 2, Nitro Agility S.r.l., free for businesses and professionals; the text of the agreement in a scrolling box, the note to scroll to the end, the three declarations still unchecked, and the buttons Quit and Accept and continue." width="820">
+</p>
+
+</details>
 
 <p align="center">
   <img src="assets/screens/home.png" alt="The home page outside of a workspace: Open your workspace, with a button to open a folder and the recent workspaces acme-retail, pinned, atlas, home-hub-lab and globex-gateway." width="820">
