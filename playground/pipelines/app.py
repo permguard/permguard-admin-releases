@@ -2,13 +2,13 @@
 # SPDX-License-Identifier: Apache-2.0
 
 """Pipelines that analyse the playground's decision logs, simulated, traced as Open Decision Lineage,
-and the compliance desk that takes up their alerts, recorded as Open Compliance Evidence.
+and the compliance desk that takes up their alerts, recorded as Open Compliance Lineage.
 
 The app follows the decision log of `commerce/order-platform` on the playground's control plane
 and runs three pipelines over it, each a few steps, each emitting standard OpenTelemetry spans
 with the `odl.*` attributes of Open Decision Lineage 0.1
 (https://opengov.permguard.com/specs/0.1/open-decision-lineage/), which Permguard Admin reads in
-Governance > Open Decision Lineage:
+Open Governance > Open Decision Lineage:
 
 - privilege-escalation: reads decisions, enriches the identity, detects escalation, writes STIX
   sightings and scores alerts for the SOC;
@@ -21,8 +21,8 @@ each batch's lineage opens the decisions in Decision logs. When no new decision 
 pipelines replay the ones already read, so the page keeps moving.
 
 Every few minutes a compliance desk takes up an alert `score-risk` wrote: it opens a case of Open
-Compliance Evidence 0.1 (https://opengov.permguard.com/specs/0.1/open-compliance-evidence/), linked
-to the alert's span with `caused_by`, which Permguard Admin reads in Governance > Open Compliance
+Compliance Lineage 0.1 (https://opengov.permguard.com/specs/0.1/open-compliance-lineage/), linked
+to the alert's span with `caused_by`, which Permguard Admin reads in Open Governance > Open Compliance
 Evidence. The desk assesses it under the NIST CSF the playground's organisation adopted, tells
 leadership, and, when personal data is involved, owes the GDPR 33(1) notification. Its own deadlines
 are minutes, by the playground's invented incident plan, so the states move while you watch: met,
@@ -71,7 +71,7 @@ REPLAY = os.environ.get("ODL_REPLAY", "1") != "0"
 # The key the playground derives its transaction ids with: invented, and kept by the organisation.
 TRANSACTION_KEY = os.environ.get("OGS_TRANSACTION_KEY", "permguard playground transaction key").encode()
 # How often the compliance desk takes up an alert, in seconds, at the earliest.
-CASE_EVERY = float(os.environ.get("OCE_CASE_EVERY_SECONDS", "120"))
+CASE_EVERY = float(os.environ.get("OCL_CASE_EVERY_SECONDS", "120"))
 STREAM = f"decisions/{ZONE}/{LEDGER}"
 # An https control plane signed by a private authority, the lab's among them, names its CA file.
 CA_FILE = os.environ.get("PERMGUARD_TLS_CA_FILE")
@@ -359,15 +359,15 @@ class Case:
 
 
 class ComplianceDesk:
-    """Takes up an alert now and then, and records the case it opens as Open Compliance Evidence."""
+    """Takes up an alert now and then, and records the case it opens as Open Compliance Lineage."""
 
     def __init__(self) -> None:
         resource = Resource.create(
             {
                 "service.name": "playground-compliance-desk",
-                "oce.version": "0.1",
-                "oce.organization.id": ORGANIZATION,
-                "oce.organization.name": "Playground Commerce (invented)",
+                "ocl.version": "0.1",
+                "ocl.organization.id": ORGANIZATION,
+                "ocl.organization.name": "Playground Commerce (invented)",
             }
         )
         self.provider = TracerProvider(resource=resource, sampler=ALWAYS_ON)
@@ -380,10 +380,10 @@ class ComplianceDesk:
         """One record of `case`, at `at` seconds: a child of its trigger, ending when it happened."""
         nanos = int(at * 1_000_000_000)
         span = self.tracer.start_span(
-            f"oce.{kind}",
+            f"ocl.{kind}",
             context=trace.set_span_in_context(NonRecordingSpan(case.context)),
             start_time=nanos,
-            attributes={"oce.span.kind": kind, "oce.case.id": case.id} | attributes,
+            attributes={"ocl.span.kind": kind, "ocl.case.id": case.id} | attributes,
         )
         if error:
             span.set_status(Status(StatusCode.ERROR, error))
@@ -392,19 +392,19 @@ class ComplianceDesk:
     def obligation(self, case: Case, at: float, ident: str, name: str, action: str, law: tuple, due: float | None, **more) -> None:
         law_id, article, paragraph, version, role = law
         attributes = {
-            "oce.obligation.id": ident,
-            "oce.obligation.name": name,
-            "oce.obligation.action": action,
-            "oce.law.id": law_id,
-            "oce.law.article": article,
-            "oce.law.version": version,
-            "oce.party.role": role,
-            "oce.obligation.anchor": "awareness",
-        } | ({"oce.law.paragraph": paragraph} if paragraph else {}) | ({"oce.obligation.due": rfc3339(due)} if due else {})
+            "ocl.obligation.id": ident,
+            "ocl.obligation.name": name,
+            "ocl.obligation.action": action,
+            "ocl.law.id": law_id,
+            "ocl.law.article": article,
+            "ocl.law.version": version,
+            "ocl.party.role": role,
+            "ocl.obligation.anchor": "awareness",
+        } | ({"ocl.law.paragraph": paragraph} if paragraph else {}) | ({"ocl.obligation.due": rfc3339(due)} if due else {})
         self.record(case, "obligation", at, attributes | more)
 
     def action(self, case: Case, at: float, obligation: str, kind: str, actor: str, role: str, **more) -> None:
-        attributes = {"oce.obligation.id": obligation, "oce.action.kind": kind, "oce.actor.id": actor, "oce.actor.role": role}
+        attributes = {"ocl.obligation.id": obligation, "ocl.action.kind": kind, "ocl.actor.id": actor, "ocl.actor.role": role}
         error = more.pop("error", None)
         self.record(case, "action", at, attributes | more, error)
 
@@ -416,15 +416,15 @@ class ComplianceDesk:
         case_id = uuid7()
         start = int((now - random.uniform(60, 300)) * 1_000_000_000)
         trigger = self.tracer.start_span(
-            "oce.trigger",
+            "ocl.trigger",
             start_time=start,
             links=[Link(context, {"ogs.link.relation": "caused_by"})],
             attributes={
-                "oce.span.kind": "trigger",
-                "oce.case.id": case_id,
-                "oce.trigger.type": "adverse_event",
-                "oce.subject.id": f"{ZONE}-{LEDGER}",
-                "oce.subject.type": "service",
+                "ocl.span.kind": "trigger",
+                "ocl.case.id": case_id,
+                "ocl.trigger.type": "adverse_event",
+                "ocl.subject.id": f"{ZONE}-{LEDGER}",
+                "ocl.subject.type": "service",
                 "ogs.transaction.id": transaction,
                 "ogs.transaction.type": "authorization_decision",
             },
@@ -432,7 +432,7 @@ class ComplianceDesk:
         trigger.end(end_time=int(now * 1_000_000_000))
         case = Case(case_id, trigger.get_span_context(), now, personal_data=random.random() < 0.35)
         csf = ("std:nist-csf-2.0", "DE.AE", "08", "2024-02-26", "adopter")
-        self.obligation(case, now + 1, "csf-de-ae-08", "Declare an incident when the criteria are met", "assess", csf, now + 600, **{"oce.obligation.due_basis": f"{PLAN}#triage-10m"})
+        self.obligation(case, now + 1, "csf-de-ae-08", "Declare an incident when the criteria are met", "assess", csf, now + 600, **{"ocl.obligation.due_basis": f"{PLAN}#triage-10m"})
         # Most alerts are triaged in time, some late, a few never.
         triage = random.choices([random.uniform(60, 480), random.uniform(660, 1200), None], weights=[70, 20, 10])[0]
         if triage is not None:
@@ -442,13 +442,13 @@ class ComplianceDesk:
 
     def triage(self, case: Case, at: float) -> None:
         incident = random.random() < 0.45
-        self.action(case, at, "csf-de-ae-08", "assess", "soc-analyst-4e1d", "incident_handler", **{"oce.action.result": "applies" if incident else "not_applicable"})
+        self.action(case, at, "csf-de-ae-08", "assess", "soc-analyst-4e1d", "incident_handler", **{"ocl.action.result": "applies" if incident else "not_applicable"})
         if not incident:
-            self.record(case, "close", at + 30, {"oce.case.state": "withdrawn", "oce.actor.id": "soc-analyst-4e1d"})
+            self.record(case, "close", at + 30, {"ocl.case.state": "withdrawn", "ocl.actor.id": "soc-analyst-4e1d"})
             case.closed = True
             return
         tell = ("std:nist-csf-2.0", "RS.CO", "02", "2024-02-26", "adopter")
-        self.obligation(case, at + 5, "csf-rs-co-02", "Inform senior leadership", "inform", tell, at + 900, **{"oce.obligation.due_basis": f"{PLAN}#leadership-15m"})
+        self.obligation(case, at + 5, "csf-rs-co-02", "Inform senior leadership", "inform", tell, at + 900, **{"ocl.obligation.due_basis": f"{PLAN}#leadership-15m"})
         case.events.append((at + random.uniform(120, 1300), self.tell_leadership))
         if case.personal_data:
             gdpr = ("eu-gdpr", "33", "1", "2016-05-04", "controller")
@@ -460,23 +460,23 @@ class ComplianceDesk:
         case.events.append((at + random.uniform(1800, 2700), self.close))
 
     def tell_leadership(self, case: Case, at: float) -> None:
-        self.action(case, at, "csf-rs-co-02", "inform", "ciso-2b9c", "ciso", **{"oce.action.recipient": "senior_leadership"})
+        self.action(case, at, "csf-rs-co-02", "inform", "ciso-2b9c", "ciso", **{"ocl.action.recipient": "senior_leadership"})
 
     def document(self, case: Case, at: float) -> None:
         digest = hashlib.sha256(case.id.encode()).hexdigest()
-        self.action(case, at, "gdpr-33-5", "record", "dpo-7f3a", "dpo", **{"oce.evidence.ref": f"https://grc.playground.example/breaches/{case.id}", "oce.evidence.digest": f"sha256:{digest}"})
+        self.action(case, at, "gdpr-33-5", "record", "dpo-7f3a", "dpo", **{"ocl.evidence.ref": f"https://grc.playground.example/breaches/{case.id}", "ocl.evidence.digest": f"sha256:{digest}"})
 
     def notify(self, case: Case, at: float) -> None:
         if random.random() < 0.2:
-            self.action(case, at - 120, "gdpr-33-1", "notify", "dpo-7f3a", "dpo", **{"oce.action.recipient": "supervisory_authority", "error": "the authority's portal answered 503"})
-        self.action(case, at, "gdpr-33-1", "notify", "dpo-7f3a", "dpo", **{"oce.action.recipient": "supervisory_authority", "oce.action.reference": f"SA-PG-{random.randint(1000, 9999)}"})
+            self.action(case, at - 120, "gdpr-33-1", "notify", "dpo-7f3a", "dpo", **{"ocl.action.recipient": "supervisory_authority", "error": "the authority's portal answered 503"})
+        self.action(case, at, "gdpr-33-1", "notify", "dpo-7f3a", "dpo", **{"ocl.action.recipient": "supervisory_authority", "ocl.action.reference": f"SA-PG-{random.randint(1000, 9999)}"})
         case.notified = True
 
     def close(self, case: Case, at: float) -> None:
         # A case with the GDPR notification still running stays open: its clock is the law's.
         if case.personal_data and not case.notified:
             return
-        self.record(case, "close", at, {"oce.case.state": "closed", "oce.actor.id": "ciso-2b9c"})
+        self.record(case, "close", at, {"ocl.case.state": "closed", "ocl.actor.id": "ciso-2b9c"})
         case.closed = True
 
     def tick(self) -> None:
