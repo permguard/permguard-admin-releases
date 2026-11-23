@@ -172,6 +172,7 @@ To see them:
 3. Open **Traces › Decision lineage**: choose a pipeline, select a step in its graph, open a batch to read its trace.
 
 The pipelines send to `http://host.docker.internal:14317` unless `ODL_ENDPOINT` names another OTLP/gRPC endpoint.
+Run without Docker, against a Permguard Admin lab, they name its control plane and its authority: `PERMGUARD_CONTROL_ENDPOINT=https://127.0.0.1:6443 PERMGUARD_TLS_CA_FILE=~/.permguard/admin/labs/<id>/tls/ca.pem python pipelines/app.py`, after `pip install -r pipelines/requirements.txt`.
 `task playground:docker:pipelines:stop` stops them.
 
 ## Scenario walkthrough

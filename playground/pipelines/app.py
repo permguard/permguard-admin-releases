@@ -25,6 +25,7 @@ import logging
 import os
 import random
 import secrets
+import ssl
 import time
 import urllib.error
 import urllib.parse
@@ -46,6 +47,13 @@ OTLP = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "http://127.0.0.1:14317")
 BATCH_EVERY = float(os.environ.get("ODL_BATCH_EVERY_SECONDS", "3"))
 REPLAY = os.environ.get("ODL_REPLAY", "1") != "0"
 STREAM = f"decisions/{ZONE}/{LEDGER}"
+# An https control plane signed by a private authority, the lab's among them, names its CA file.
+CA_FILE = os.environ.get("PERMGUARD_TLS_CA_FILE")
+TLS = ssl.create_default_context(cafile=CA_FILE) if CA_FILE else None
+if TLS is not None:
+    # The chain is still verified against that CA; only the strict X.509 profile Python 3.13 adds
+    # by default is relaxed, since a lab's certificates carry no Authority Key Identifier.
+    TLS.verify_flags &= ~ssl.VERIFY_X509_STRICT
 
 log = logging.getLogger("pipelines")
 
@@ -87,7 +95,7 @@ class DecisionLog:
             path = f"/decisions/v1/zones/{urllib.parse.quote(ZONE)}/ledgers/{urllib.parse.quote(LEDGER)}/records"
             url = f"{CONTROL}{path}?{urllib.parse.urlencode(query)}"
             try:
-                with urllib.request.urlopen(url, timeout=5) as response:
+                with urllib.request.urlopen(url, timeout=5, context=TLS) as response:
                     page = json.load(response)
             except urllib.error.HTTPError as error:
                 body = json.loads(error.read() or b"{}")
