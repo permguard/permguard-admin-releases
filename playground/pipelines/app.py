@@ -345,6 +345,7 @@ class Pipeline:
 ORGANIZATION = "playground-commerce"
 # The playground's invented incident plan: its deadlines are minutes so the states move while you watch.
 PLAN = "org:playground-ir-plan"
+LAW_NAMES = {"std:nist-csf-2.0": "NIST CSF 2.0", "eu-gdpr": "GDPR"}
 
 
 @dataclass
@@ -391,11 +392,14 @@ class ComplianceDesk:
 
     def obligation(self, case: Case, at: float, ident: str, name: str, action: str, law: tuple, due: float | None, **more) -> None:
         law_id, article, paragraph, version, role = law
+        # What the desk knows of each law it cites travels in the record: the Admin knows none.
         attributes = {
             "ocl.obligation.id": ident,
             "ocl.obligation.name": name,
             "ocl.obligation.action": action,
             "ocl.law.id": law_id,
+            "ocl.law.name": LAW_NAMES.get(law_id, law_id),
+            "ocl.law.citation": f"{article}({paragraph})" if article[0].isdigit() else f"{article}-{paragraph}",
             "ocl.law.article": article,
             "ocl.law.version": version,
             "ocl.party.role": role,
@@ -423,6 +427,7 @@ class ComplianceDesk:
                 "ocl.span.kind": "trigger",
                 "ocl.case.id": case_id,
                 "ocl.trigger.type": "adverse_event",
+                "ocl.trigger.name": "Adverse event",
                 "ocl.subject.id": f"{ZONE}-{LEDGER}",
                 "ocl.subject.type": "service",
                 "ogs.transaction.id": transaction,
