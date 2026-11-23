@@ -167,7 +167,7 @@ When no new decision arrives, the pipelines replay those already read, so the tr
 
 To see them:
 
-1. In Permguard Admin, open **Settings › Traces** and turn the receiver on; on Linux, set its listen address to `0.0.0.0` so the container can reach it.
+1. In Permguard Admin, open **Settings › Observability** and turn the receiver on; on Linux, set its listen address to `0.0.0.0` so the container can reach it.
 2. Start the pipelines: `task playground:docker:pipelines`, `make playground-docker-pipelines` or `.\playground\Playground.ps1 pipelines`.
 3. Open **Traces › Decision lineage**: choose a pipeline, select a step in its graph, open a batch to read its trace.
 

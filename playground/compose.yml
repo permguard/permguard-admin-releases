@@ -59,7 +59,7 @@ services:
     command: ["help"]
 
   # Pipelines that analyse the decision log, simulated, traced as Open Decision Lineage and sent
-  # to Permguard Admin's trace receiver (Settings > Traces), by default on this machine's 14317.
+  # to Permguard Admin's trace receiver (Settings > Observability), by default on this machine's 14317.
   pipelines:
     build:
       context: ./pipelines
