@@ -439,15 +439,6 @@ The first time it starts, Permguard Admin shows its Binary Licence Agreement: re
 It remembers your acceptance, and asks again only when a new version of the agreement comes with an update.
 Then choose a folder for your workspace, and connect it to a Permguard server: on your own computer, it finds the local one by itself.
 
-<details>
-<summary><b>The agreement, at first start</b></summary>
-
-<p align="center">
-  <img src="assets/screens/licence.png" alt="The first start: Before you start, Binary Licence Agreement, version 2, Nitro Agility S.r.l., free for businesses and professionals; the text of the agreement in a scrolling box, the note to scroll to the end, the three declarations still unchecked, and the buttons Quit and Accept and continue." width="820">
-</p>
-
-</details>
-
 <p align="center">
   <img src="assets/screens/home.png" alt="The home page outside of a workspace: Open your workspace, with a button to open a folder and the recent workspaces acme-retail, pinned, atlas, home-hub-lab and globex-gateway." width="820">
 </p>
