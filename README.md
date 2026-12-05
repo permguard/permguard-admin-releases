@@ -56,7 +56,7 @@ Permguard Admin draws your server as it really is: the Host, the Authority Plane
 Click anything to read its details, double-click a plane to open it.
 
 <p align="center">
-  <img src="assets/screens/deployment.png" alt="The Deployment tab of Observe: an all-in-one server, with Permguard Admin obtaining tokens from the Authority Plane on 8443 and reaching the Host listener over HTTP; the Host listener, the Control Plane and the Data Plane each verify those tokens, the Control Plane and the Data Plane exchange policy.mirror and decisions.ship · events.ship, the five listeners sit below, and the membership group commerce frames its members lab-a and lab-b, active, and lab-c, pending; beside it, the facts of the selected Authority Plane." width="820">
+  <img src="assets/screens/deployment.png" alt="The Deployment tab of Overview: an all-in-one server, with Permguard Admin obtaining tokens from the Authority Plane on 8443 and reaching the Host listener over HTTP; the Host listener, the Control Plane and the Data Plane each verify those tokens, the Control Plane and the Data Plane exchange policy.mirror and decisions.ship · events.ship, the five listeners sit below, and the membership group commerce frames its members lab-a and lab-b, active, and lab-c, pending; beside it, the facts of the selected Authority Plane." width="820">
 </p>
 
 ### Follow every event, live
@@ -68,7 +68,7 @@ Open any event to see when it happened, under which policies and commit, and its
 Each one names the data plane that recorded it, and a funnel beside any column filters the list by it.
 
 <p align="center">
-  <img src="assets/screens/events.png" alt="The Events page over the last 24 hours: 700 Dogwood events of the refund workflow, 343 requests, 338 responses and 19 errors, on a stacked timeline of the day; below, the stream newest first, each with the data plane that recorded it, and an event open in the inspector with its occurrence and acceptance times, ledger, profile, partition, commit, producer lab-a and its history key, the action and the order id." width="820">
+  <img src="assets/screens/events.png" alt="The Events page over the last 24 hours: 2,800 Dogwood events of the refund workflow, 1,336 requests, 1,380 responses and 84 errors, on a stacked timeline of the day; below, the stream newest first, each with the data plane that recorded it, and an event open in the inspector with its occurrence and acceptance times, ledger, profile, partition, commit, producer lab-a and its history key, the action and the order id." width="820">
 </p>
 
 <details>
@@ -200,18 +200,18 @@ Open a ledger to browse its policies, and its history to see who changed what, w
 Every commit shows its diff, line by line, and every file has its own *History*, any two versions compared, and its *Blame*: who last wrote each line.
 
 <p align="center">
-  <img src="assets/screens/ledger-commit.png" alt="The commit refunds: four eyes from EUR 250, down from EUR 500, in the ledger order-platform: one file changed, order-operations/high-value-refund-four-eyes.cedar, shown as a unified diff that lowers the threshold from 50000 to 25000 cents." width="820">
+  <img src="assets/screens/ledger-commit.png" alt="The commit refunds: paid orders only, again, by carla.ricci, in the ledger order-platform: one file changed, order-operations/merchant-finance-refunds.cedar, shown as a unified diff that sets the refundable status back from booked to paid." width="820">
 </p>
 
 <p align="center">
-  <img src="assets/screens/ledger-history.png" alt="The History of merchant-finance-refunds.cedar: three versions, by carla.ricci, luca.bianchi and the lab, each with its message, author and short digest; the newest is open as a split diff that rewrites the opening comment." width="820">
+  <img src="assets/screens/ledger-history.png" alt="The History of merchant-finance-refunds.cedar: three versions, by carla.ricci, marco.esposito and the lab, each with its message, author and short digest; the newest is open as a split diff that sets the refundable status back from booked to paid." width="820">
 </p>
 
 <details>
 <summary><b>Who wrote each line, and the files of a ledger</b></summary>
 
 <p align="center">
-  <img src="assets/screens/ledger-blame.png" alt="The Blame of merchant-finance-refunds.cedar: each run of lines under the commit that last wrote it, carla.ricci for the opening comment, luca.bianchi for the cap at EUR 2,000, the lab's first publication for the rest." width="820">
+  <img src="assets/screens/ledger-blame.png" alt="The Blame of merchant-finance-refunds.cedar: each run of lines under the commit that last wrote it, carla.ricci for the line that refunds paid orders only, the lab's first publication for the rest." width="820">
 </p>
 
 <p align="center">
@@ -226,11 +226,11 @@ Open a ledger's *Objects*: every commit, tree and blob it holds, as a list or a 
 Pick one and read it three ways: decoded from its canonical CBOR, as raw bytes, or as the policy it contains.
 
 <p align="center">
-  <img src="assets/screens/objects.png" alt="The Objects tab of order-platform: 27 objects, 4 commits, 10 trees and 13 blobs, listed with their ids and paths; the blob of order-operations/merchant-finance-refunds.cedar is selected, with its digest recomputed from its bytes, its canonical CBOR encoding, its media type, the file that stores it and the tree that names it; on the right, its CBOR view." width="820">
+  <img src="assets/screens/objects.png" alt="The Objects tab of order-platform: 24 objects, 4 commits, 8 trees and 12 blobs, listed with their ids and paths; the blob of order-operations/merchant-finance-refunds.cedar is selected, with its digest recomputed from its bytes, its canonical CBOR encoding, its media type, the file that stores it and the tree that names it; on the right, its CBOR view." width="820">
 </p>
 
 <p align="center">
-  <img src="assets/screens/objects-views.png" alt="The three views of the same blob side by side. CBOR: a map of three pairs, kind blob, media_type application/vnd.permguard.policy.cedar and data of 526 bytes, each with its offset and size. Bytes: the 574 bytes of the object in hex, with their text beside. Content: the Cedar policy merchant-finance-refunds it holds." width="820">
+  <img src="assets/screens/objects-views.png" alt="The three views of the same blob side by side. CBOR: a map of three pairs, kind blob, media_type application/vnd.permguard.policy.cedar and data of 484 bytes, each with its offset and size. Bytes: the 532 bytes of the object in hex, with their text beside. Content: the Cedar policy merchant-finance-refunds it holds." width="820">
 </p>
 
 <p align="center">
@@ -254,7 +254,7 @@ Every answer is checked against the decision and the policies it should get, so 
 The playground ships three suites to start from.
 
 <p align="center">
-  <img src="assets/screens/benchmarks.png" alt="The Benchmarks page after a run of the Refund desk suite against commerce/order-platform: 2,500 calls in 25 rounds with 8 in flight, 51 calls per second, latency p95 5.29 ms with p50 2.48 ms, no errors, no unexpected decisions, a 0.0% failure rate and the verdict Passed; below, the calls per second and the response time over the run." width="820">
+  <img src="assets/screens/benchmarks.png" alt="The Benchmarks page after a run of the Refund desk suite against commerce/order-platform: 2,500 calls in 25 rounds with 8 in flight, 45 calls per second, latency p95 5.04 ms with p50 2.52 ms, no errors, no unexpected decisions, a 0.0% failure rate and the verdict Passed; below, the calls per second and the response time over the run." width="820">
 </p>
 
 <details>
@@ -315,7 +315,7 @@ English, Italiano, Español and Français.
 And when a new version is out, Permguard Admin tells you, and updates itself in one click, its download checked against the release's signature.
 
 <p align="center">
-  <img src="assets/screens/themes.png" alt="The Observe page split along a diagonal: dark on the left, light on the right." width="820">
+  <img src="assets/screens/themes.png" alt="The Overview page split along a diagonal: dark on the left, light on the right." width="820">
 </p>
 
 ## Try a real policy set
