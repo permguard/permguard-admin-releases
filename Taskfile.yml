@@ -7,3 +7,10 @@ includes:
   playground:
     taskfile: ./playground/Taskfile.yml
     dir: ./playground
+
+tasks:
+  reset:
+    desc: Delete what the playground's Admin workspace keeps of an experiment - the traces and the decision and event logs downloaded, read again from the start. The configuration, the control planes and the lab stay. Quit Permguard Admin first.
+    prompt: Delete the traces and the decision and event logs of the Admin workspace in playground/workspace?
+    cmds:
+      - python3 "{{.TASKFILE_DIR}}/scripts/reset-workspace.py" "{{.TASKFILE_DIR}}/playground/workspace"

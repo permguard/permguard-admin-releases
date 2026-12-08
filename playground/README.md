@@ -151,6 +151,10 @@ TLS listener stays on container loopback at its standard `5444` port.
 The committed `playground/workspace/.keep` is only a placeholder. Everything the application writes
 below that folder is intentionally ignored.
 
+`task reset`, from the repository root, deletes what the workspace keeps of an experiment: the traces the OTLP receiver kept, and the decision and event logs downloaded, which Admin then reads again from the start.
+The configuration, the Control Planes and the lab stay.
+Quit Permguard Admin first: the reset takes the workspace's lock, and refuses while the application holds it.
+
 ## Open Decision Lineage: pipelines over the decision log
 
 The decision log is where analysis starts: a SOC rule, a threat intelligence feed, an anomaly score.
