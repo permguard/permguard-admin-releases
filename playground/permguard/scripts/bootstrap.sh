@@ -35,14 +35,16 @@ if ! jq -e '.ledgers[]? | select(.name == "order-platform")' >/dev/null <<<"${le
 fi
 
 if [ ! -f "${workspace}/.permguard/config" ]; then
-    "${cli}" -w "${workspace}" init order-platform --language cedar,rego,dogwood
+    # `init` adopts manifest.yml, its name and languages: arguments that differ are refused.
+    "${cli}" -w "${workspace}" init
     "${cli}" -w "${workspace}" remote add origin "${control_endpoint}"
     "${cli}" -w "${workspace}" checkout origin/commerce/order-platform
 fi
 
 "${cli}" -w "${workspace}" validate
 "${cli}" -w "${workspace}" plan
-control -w "${workspace}" apply -m "Publish the Atlas Commerce playground"
+# `apply` talks to the tracked remote `origin`: --control-endpoint beside it is refused.
+"${cli}" -w "${workspace}" apply -m "Publish the Atlas Commerce playground"
 
 printf 'Waiting for the in-process mirror to load the ledger'
 for _ in $(seq 1 60); do
