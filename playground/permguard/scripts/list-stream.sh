@@ -20,9 +20,13 @@ control() {
     "${cli}" --control-endpoint "${control_endpoint}" -o json "$@"
 }
 
+# The Host listener asks a certificate or a token: the volume's bootstrap principal presents the
+# certificate autogenerate writes beside the authority that verifies it.
 host() {
     "${cli}" --host-endpoint "${admin_endpoint}" \
-        --tls-ca-file "${tls_ca_file}" "$@"
+        --tls-ca-file "${tls_ca_file}" \
+        --tls-cert-file "$(dirname "${tls_ca_file}")/client.pem" \
+        --tls-key-file "$(dirname "${tls_ca_file}")/client.key" "$@"
 }
 
 zone_id="$(control zones list | jq -er '.zones[] | select(.name == "commerce") | .id')"
