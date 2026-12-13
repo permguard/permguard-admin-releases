@@ -24,7 +24,14 @@ host:
 
 admin:
   addr: 127.0.0.1:5444
-  tls: { cert: tls/server.pem, key: tls/server.key }
+  # The client CA verifies the bootstrap principal's certificate, tls/client.pem, which reads the
+  # Host identity the playground's workspace pins; `optional` still admits a bearer token alone.
+  tls:
+    cert: tls/server.pem
+    key: tls/server.key
+    client_ca: tls/ca.pem
+    client_auth: optional
+    crl: tls/ca.crl
 
 runtime: { planes: [control, data] }
 

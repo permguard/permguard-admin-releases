@@ -339,6 +339,7 @@ Permguard Admin discovers it as the local server. See the playground README for 
 individual loading steps, and cleanup commands. To uninstall every playground container, volume,
 network and selected image, run `task playground:docker:destroy`, `make playground-docker-destroy`,
 or `.\playground\Playground.ps1 destroy`.
+`task playground:docker:pipelines` adds simulated pipelines over the decision log and a compliance desk that takes up their alerts: they send Open Decision Lineage and Open Compliance Lineage to Permguard Admin, so both Open Governance pages fill with live records.
 
 ## Download
 
@@ -450,6 +451,9 @@ Then choose a folder for your workspace, and connect it to a Permguard server: o
 
 ## License
 
-Permguard Admin is free to download and use under the terms in [LICENSE](LICENSE).
+Permguard Admin is free to download and use, by businesses and professionals, under the Binary Licence Agreement in [LICENSE](LICENSE): read it before installing, because installing or using the application accepts it.
+It is distributed as binaries only, from this repository, [permguard.com](https://permguard.com), the Permguard Homebrew tap and its own updater; its source code is not published.
+It is provided as is, without warranty, and may not be redistributed, modified, reverse engineered or offered as a service.
 The open source components it includes, and their licences, are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+The install scripts and the playground carry their own Apache-2.0 headers, so they can be adapted freely.
 Permguard® is a registered trademark of Nitro Agility S.r.l.

@@ -1,6 +1,6 @@
 <!--
-Copyright (c) 2022 Nitro Agility S.r.l.
-SPDX-License-Identifier: Apache-2.0
+Copyright (c) 2022 Nitro Agility S.r.l. All rights reserved.
+SPDX-License-Identifier: LicenseRef-Permguard-Admin-Binary
 -->
 
 # Third-Party Notices

@@ -5,7 +5,8 @@ PLAYGROUND_MAKE := $(MAKE) -C playground
 
 .PHONY: playground-docker-pull playground-docker-up playground-docker-bootstrap \
 	playground-docker-demo playground-docker-check playground-docker-decisions \
-	playground-docker-events playground-docker-logs playground-docker-down \
+	playground-docker-events playground-docker-logs playground-docker-pipelines \
+	playground-docker-down \
 	playground-docker-reset playground-docker-destroy playground-docker-uninstall
 
 playground-docker-pull:
@@ -31,6 +32,9 @@ playground-docker-events:
 
 playground-docker-logs:
 	$(PLAYGROUND_MAKE) docker-logs
+
+playground-docker-pipelines:
+	$(PLAYGROUND_MAKE) docker-pipelines
 
 playground-docker-down:
 	$(PLAYGROUND_MAKE) docker-down
