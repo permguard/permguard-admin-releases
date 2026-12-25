@@ -17,10 +17,10 @@ SPDX-License-Identifier: LicenseRef-Permguard-Admin-Binary
 </p>
 
 <p align="center">
-  <img src="assets/diagrams/deployment.png" alt="The deployment of a Permguard server, drawn by Permguard Admin from what the server publishes: Permguard Admin obtains its tokens from the Authority Plane on 8443 and reaches the Host listener over HTTP; inside the Server Host, the Host listener, the Control Plane and the Data Plane verify those tokens, the Control Plane mirrors policies to the Data Plane, which ships decisions and events back; beside it, the membership group commerce with its members lab-a, lab-b and lab-c; below, the listeners authority, control, data, host-api and telemetry." width="820">
+  <img src="assets/diagrams/deployment.png" alt="The deployment of a Permguard partition, drawn by Permguard Admin from what its Inventory Plane and each Plane publish: Permguard Admin, proved by its certificate, reaches over HTTP the coordinator Host, which runs the Platform, Audit, Inventory, Authority and Control Planes, each proved by its SVID; below, a member Host runs the Data Plane europe-west-production-a, which the Control Plane mirrors policies to and which ships decisions and events back, a second member's Data Plane us-east is not reachable from this computer, and a link to a third Host, a coordinator, is marked ignored; beside them, the lab's SPIRE of the trust domain permguard.lab." width="820">
 </p>
 
-<p align="center"><sub>Your server, drawn live: every plane, port, listener and flow, and how policies, decisions and events move between them.</sub></p>
+<p align="center"><sub>Your deployment, drawn live: every Host, Plane, port and flow, and how policies, decisions and events move between them.</sub></p>
 
 <p align="center">
   <img src="assets/diagrams/ledger-diagrams.png" alt="Two ledger files as diagrams. Left, the manifest of order-platform: the profiles gateway, operations and refund point to the partitions order-operations, payment-api and refund-workflow, which run on Cedar, Rego and Dogwood. Right, a Cedar schema: the actions refund and view link their principal Operator and their resource Order, beside the entities Merchant and Role." width="820">
@@ -47,16 +47,16 @@ No curl, no guessing: and when you want the command line, every ledger has its o
 ## What you can do
 
 <p align="center">
-  <img src="assets/sections.png" alt="Six sections. Explorer, observe: the Host, its planes, the live events, the decision logs. Open Governance, trace: pipelines' lineage, compliance cases, clocks and posture. Ledgers, sync: clone with the CLI, pull when it moves, read every commit. Evaluations, ask and load: ask the data plane, run real suites as load, check every decision. Authority, grant: service accounts, their scopes and keys, the tokens issued. Settings, connect: control planes, TLS, the OTLP receiver, theme and language." width="820">
+  <img src="assets/sections.png" alt="Six sections. Explorer, observe: the Host, its planes, the live events, the decision logs. Open Governance, trace: pipelines' lineage, compliance cases, clocks and posture. Ledgers, sync: clone with the CLI, pull when it moves, read every commit. Evaluations, ask and load: ask the data plane, run real suites as load, check every decision. Authority, prove: the identity sources, the identities and their permissions, the tokens issued. Settings, connect: control planes, TLS, the OTLP receiver, theme and language." width="820">
 </p>
 
 ### See your deployment at a glance
 
-Permguard Admin draws your server as it really is: the Host, the Authority Plane, the Control Plane and the Data Plane, their ports and listeners, and how policies, decisions, events and tokens flow between them.
-Click anything to read its details, double-click a plane to open it.
+Permguard Admin draws your deployment as it really is: every Host, the Planes it runs, their ports and how each proves who it is, by a certificate or an SVID, and how policies, decisions, events and tokens flow between them.
+Click anything to read its details, its listeners among them, and double-click a Plane to open it.
 
 <p align="center">
-  <img src="assets/screens/deployment.png" alt="The Deployment tab of Overview: an all-in-one server, with Permguard Admin obtaining tokens from the Authority Plane on 8443 and reaching the Host listener over HTTP; the Host listener, the Control Plane and the Data Plane each verify those tokens, the Control Plane and the Data Plane exchange policy.mirror and decisions.ship · events.ship, the five listeners sit below, and the membership group commerce frames its members lab-a and lab-b, active, and lab-c, pending; beside it, the facts of the selected Authority Plane." width="820">
+  <img src="assets/screens/deployment.png" alt="The Visual tab of the cluster's Infrastructure page: Permguard Admin, proved by its certificate, reaches over HTTP the coordinator Host, which runs the Platform, Audit, Inventory, Authority and Control Planes, each proved by its SVID; below, two member Hosts, one running the Data Plane europe-west-production-a, which the Control Plane mirrors policies to and which ships decisions and events back, the other's Data Plane us-east not reachable from this computer; beside them, the lab's SPIRE; on the right, the partition's facts: read from the Inventory Plane, 3 Hosts running 7 Planes." width="820">
 </p>
 
 ### Follow every event, live
@@ -268,36 +268,24 @@ The playground ships three suites to start from.
 
 ### Decide who may call Permguard
 
-Every program that calls Permguard is a service account of your Authority Plane: your checkout service, your release pipeline, your nightly export, and Permguard Admin itself.
-Create one, give it exactly the operations it needs, add an access key, and it obtains short-lived tokens that every plane checks by itself.
-See every token issued, revoke one in a click, suspend an account and every token it holds is refused.
-Every list filters, and the token Permguard Admin itself acts with is marked: revoke it, and the application obtains another at once.
+Every person and every program that calls Permguard is an identity of your Authority Plane: your checkout service, your release pipeline, your security officer, and Permguard Admin itself.
+Each proves itself by what it already has, a certificate of your CA, an SVID of your SPIFFE trust domain or the JWT of your OpenID issuer, with no access key and no secret to hand out, and obtains short-lived tokens that every Plane checks by itself.
+Attach exactly the permissions it needs, see every token it obtained, and suspend it to have every token refused.
+The Identity Sources that prove them, and the catalogue of permissions with who holds each, have their own pages.
 
 <p align="center">
-  <img src="assets/screens/service-accounts.png" alt="The Service Accounts page of the Authority section in three boxes: five accounts of the entry local, admin the administrator with every operation, billing, checkout-service and ci-release active with their scopes, audit-export suspended; below them, the valid tokens the Authority Plane issued, filtered by account, status and text, the token this application acts with marked; beside them, checkout-service open, with its scope decision.evaluate on plane/data/*, its access key and its token." width="820">
+  <img src="assets/screens/identities.png" alt="The Identities page of the Authority section: eight identities, each with its source, its subject, its owner, its permissions and its last token; workloads, a prefix proved by the partner PKI, lab-client and shop-bff by certificates, billing-reconciliation by an SVID of local-spire, alice-security-officer by the OpenID issuer corporate-idp, the administrator marked as the identity this application acts as, and the infrastructure prefixes data-planes and hosts; above, the administrator this application proves by its certificate, and Add identity." width="820">
 </p>
-
-<details>
-<summary><b>A secret key is shown once, and never kept</b></summary>
-
-<p align="center">
-  <img src="assets/screens/service-account-key.png" alt="The dialog after adding a key to checkout-service: The secret key, shown once, with the new access key and its secret key, a warning that it is never shown again because the Authority Plane keeps only its hash and this application nothing, and the buttons Save to file and I have stored it." width="820">
-</p>
-
-Copy it or save it to a file only you can read, then confirm you stored it: the Authority Plane keeps only its hash, and Permguard Admin keeps nothing.
-The file is never written inside your workspace folder.
-
-</details>
 
 ### Connect to all your Control Planes
 
-Add your local Control Plane, staging and production side by side, over HTTP or gRPC, with TLS and mutual TLS, calling each as one of its service accounts, or with a bearer token.
+Add your local Control Plane, staging and production side by side, over HTTP or gRPC, with TLS and mutual TLS, proving who you are to each with a client certificate, an SVID, the JWT of an OpenID issuer, or a token file.
 No server yet? With Docker, Permguard Admin deploys a complete lab on your computer, its own Authority Plane included, and connects to it as its administrator.
 Switch between them from the top bar; a dot tells you at a glance which ones are online.
 Your token travels only over TLS whose certificate Permguard Admin verified: to an endpoint in the clear it sends none, and says why.
 
 <p align="center">
-  <img src="assets/screens/control-planes.png" alt="The Control planes page: the local lab, a cluster of a Control Plane and two Data Planes, running, with its ports, the Authority Plane on 8443 and sample data; the entry acts as sa:admin, its access key and secret kept in the lab's private folder, with a button to its service accounts; below, the control plane local, active, current and locked because it has a clone." width="820">
+  <img src="assets/screens/control-planes.png" alt="The Control Planes page: the local lab, a cluster of a Control Plane and two Data Planes, running, with its ports, the Authority Plane on 8443 and sample data; the entry acts as the administrator of the tenant administration, proved by the lab's client certificate, with that certificate's expiry and a button to Identities; below, the control plane local, active, current and locked because it has a clone." width="820">
 </p>
 
 ### Bring Permguard into your code
