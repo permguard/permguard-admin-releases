@@ -30,11 +30,6 @@ SPDX-License-Identifier: LicenseRef-Permguard-Admin-Binary
 
 **The desktop administration tool for the Permguard Control Plane.**
 
-> [!WARNING]
-> **Preview.** Permguard Admin is a preview release, not yet stable.
-> Screens and behaviour may change from one version to the next, and some features are still experimental.
-> Try it on development and test environments, and tell us what you find in the [issues](https://github.com/permguard/permguard-admin-releases/issues).
-
 Permguard Admin is for the people who administer [Permguard](https://github.com/permguard/permguard).
 Connect it to your Control Planes and manage them from one window: the server that hosts them, the ledgers and policies they serve, the events and decisions they record.
 Point your pipelines and compliance processes at it, and it shows what they did with those decisions as [Open Governance](https://opengov.permguard.com) records: every pipeline's lineage, every compliance case, its clocks and its posture.

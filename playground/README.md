@@ -3,10 +3,6 @@
 
 # Atlas Commerce playground
 
-> **Preview:** Permguard Admin, Dogwood, and this playground are preview software. APIs, policy
-> formats, image tags, and stored data may change between releases. Do not use this setup for
-> production workloads.
-
 This playground is a realistic order-to-refund authorization example. It runs a local Permguard
 all-in-one server and publishes `commerce/order-platform`, a ledger with three complementary
 partitions:
