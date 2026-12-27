@@ -6,7 +6,7 @@ SPDX-License-Identifier: LicenseRef-Permguard-Admin-Binary
 # Permguard Admin
 
 <p align="center">
-  <img src="assets/hero-preview.png" alt="Permguard Admin, preview. The Control Plane, administered. The desktop administration tool for Permguard. For macOS, Linux and Windows, free download." width="820">
+  <img src="assets/hero.png" alt="Permguard Admin. The Control Plane, administered. The desktop administration tool for Permguard. For macOS, Linux and Windows, free download." width="820">
 </p>
 
 <p align="center">
@@ -42,7 +42,7 @@ No curl, no guessing: and when you want the command line, every ledger has its o
 ## What you can do
 
 <p align="center">
-  <img src="assets/sections.png" alt="Six sections. Explorer, observe: the Host, its planes, the live events, the decision logs. Open Governance, trace: pipelines' lineage, compliance cases, clocks and posture. Ledgers, sync: clone with the CLI, pull when it moves, read every commit. Evaluations, ask and load: ask the data plane, run real suites as load, check every decision. Authority, prove: the identity sources, the identities and their permissions, the tokens issued. Settings, connect: control planes, TLS, the OTLP receiver, theme and language." width="820">
+  <img src="assets/sections.png" alt="Six sections. Cluster, observe: the Host, its planes, the live events, the decision logs. Open Governance, trace: pipelines' lineage, compliance cases, clocks and posture. Ledgers, sync: clone with the CLI, pull when it moves, read every commit. Evaluations, ask and load: ask the data plane, run real suites as load, check every decision. Authority, prove: the identity sources, the identities and their permissions, the tokens issued. Settings, connect: control planes, TLS, the OTLP receiver, theme and language." width="820">
 </p>
 
 ### See your deployment at a glance
@@ -280,7 +280,7 @@ Switch between them from the top bar; a dot tells you at a glance which ones are
 Your token travels only over TLS whose certificate Permguard Admin verified: to an endpoint in the clear it sends none, and says why.
 
 <p align="center">
-  <img src="assets/screens/control-planes.png" alt="The Control Planes page: the local lab, a cluster of a Control Plane and two Data Planes, running, with its ports, the Authority Plane on 8443 and sample data; the entry acts as the administrator of the tenant administration, proved by the lab's client certificate, with that certificate's expiry and a button to Identities; below, the control plane local, active, current and locked because it has a clone." width="820">
+  <img src="assets/screens/control-planes.png" alt="The Control Planes page: the local lab, a cluster of a Control Plane and two Data Planes, running, with its ports, the Authority Plane on 8443 and sample data; the entry acts as the lab's administrator, an identity of type administration in the tenant platform, proved by the lab's client certificate, with that certificate's expiry and a button to Identities; below, the control plane local, active, current and locked because it has a clone." width="820">
 </p>
 
 ### Bring Permguard into your code
